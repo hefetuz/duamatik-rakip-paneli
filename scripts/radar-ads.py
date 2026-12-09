@@ -12,7 +12,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1] / "creative-vault"
 META_FIELDS = "id,page_name,ad_creative_bodies,ad_delivery_start_time,ad_delivery_stop_time,publisher_platforms,eu_total_reach"
-TIKTOK_FIELDS = "ad.id,ad.first_shown_date,ad.last_shown_date,ad.reach,ad.videos,ad.image_urls,advertiser.business_name"
+TIKTOK_FIELDS = "ad.id,ad.first_shown_date,ad.last_shown_date,ad.status,ad.reach,ad.videos,ad.image_urls,advertiser.business_name,advertiser.paid_for_by"
+TIKTOK_DETAIL_FIELDS = "ad.id,ad.title,ad.external_url,ad.call_to_action,ad.advertising_objective,ad.reach,ad.videos,ad.image_urls,advertiser.business_name,advertiser.paid_for_by,ad_group.targeting_info"
 
 
 def tiktok_token():
@@ -99,7 +100,7 @@ def meta_pages(args, token):
 def tiktok_pages(args, token):
     last = date.today()
     period = {"min": (last - timedelta(days=180)).strftime("%Y%m%d"), "max": last.strftime("%Y%m%d")}
-    query = {"search_term": args.query, "max_count": 10,
+    query = {"search_term": args.query, "search_type": "fuzzy_phrase", "max_count": 10,
              "filters": {"ad_published_date_range": period, "country_code_list": args.countries}}
     for _ in range(args.pages):
         payload = request("https://open.tiktokapis.com/v2/research/adlib/ad/query/", token, {"fields": TIKTOK_FIELDS}, query)
@@ -121,6 +122,7 @@ def tiktok_pages(args, token):
                    "platform": "TikTok", "kind": "Reklam", "date": first, "days": date_span(first, last),
                    "remoteVideo": next((link for link in videos if link), None),
                    "remoteImage": next(iter(ad.get("image_urls") or []), None),
+                   "status": ad.get("status"), "paidBy": (row.get("advertiser") or {}).get("paid_for_by"),
                    "reach": number, "reachApproximate": bool(match and match[2]),
                    "metricSource": "TikTok Commercial Content API"}
         if data.get("has_more") not in (True, "true"):
@@ -132,12 +134,46 @@ def tiktok_pages(args, token):
     print("Sayfa sınırına ulaşıldı. Arama sonuçları kısmi olabilir.")
 
 
+def tiktok_details(row, token):
+    ident = row["url"].rsplit("=", 1)[-1]
+    payload = request("https://open.tiktokapis.com/v2/research/adlib/ad/detail/", token,
+                      {"fields": TIKTOK_DETAIL_FIELDS}, {"ad_id": int(ident)})
+    data = payload.get("data") or {}
+    ad = data.get("ad") or {}
+    if str(ad.get("id", "")) != ident:
+        raise RuntimeError("TikTok reklam ayrıntısında kimlik eşleşmedi.")
+    advertiser = data.get("advertiser") or {}
+    targeting = (data.get("ad_group") or {}).get("targeting_info") or {}
+    videos = ad.get("videos") or []
+    reach = ad.get("reach") or {}
+    label = str(reach.get("unique_users_seen") or reach.get("unique_user_seen") or "")
+    match = re.fullmatch(r"(\d+(?:\.\d+)?)([KMB]?)", label.upper().strip())
+    if match:
+        row["reach"] = round(float(match[1]) * {"": 1, "K": 1000, "M": 1000000, "B": 1000000000}[match[2]])
+        row["reachApproximate"] = bool(match[2])
+    row.update({
+        "title": ad.get("title") or row.get("title") or "",
+        "brand": advertiser.get("business_name") or row.get("brand"),
+        "paidBy": advertiser.get("paid_for_by") or advertiser.get("paid_by") or row.get("paidBy"),
+        "status": ad.get("status") or row.get("status"),
+        "objective": ad.get("advertising_objective"),
+        "callToAction": ad.get("call_to_action"),
+        "landingPage": ad.get("external_url"),
+        "targeting": targeting,
+        "market": ", ".join(targeting.get("country") or []),
+        "remoteVideo": next((item.get("url") for item in videos if isinstance(item, dict) and item.get("url")), row.get("remoteVideo")),
+        "remoteImage": next(iter(ad.get("image_urls") or []), row.get("remoteImage")),
+    })
+    return row
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("source", choices=["meta", "tiktok"])
     parser.add_argument("query")
     parser.add_argument("--countries", required=True, nargs="+")
     parser.add_argument("--pages", type=int, choices=range(1, 101), default=10, metavar="1-100")
+    parser.add_argument("--detail-limit", type=int, choices=range(0, 101), default=30, metavar="0-100")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.query.strip() or (args.source == "tiktok" and len(args.query) > 50):
@@ -164,6 +200,15 @@ def main():
     print(f"{args.source}: {len(rows)} reklam, {sum(r['reach'] is not None for r in rows.values())} erişim ölçümü.")
     if not rows:
         return
+    if args.source == "tiktok":
+        detailed = 0
+        for row in list(rows.values())[:args.detail_limit]:
+            try:
+                tiktok_details(row, token)
+                detailed += 1
+            except RuntimeError:
+                continue
+        print(f"TikTok reklam ayrıntısı: {detailed}/{min(len(rows), args.detail_limit)} kayıt.")
     output = args.output or ROOT / f"ads-{args.source}-api.json"
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else []
     by_url = {row["url"]: row for row in previous}
@@ -180,3 +225,4 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     main()
+

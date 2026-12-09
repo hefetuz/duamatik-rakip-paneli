@@ -48,6 +48,7 @@ function normalize(r){
     platform:isTikTokAd?'TikTok':r.platform || ({'x.com':'X','twitter.com':'X','instagram.com':'Instagram','tiktok.com':'TikTok','facebook.com':'Facebook'}[host] || host),
     title:r.title || r.adTitle || r.caption || r.text || r.description || '', kind:isAd?'Reklam':'Paylaşım',date:String(r.date || r.timestamp || r.createTimeISO || '').slice(0,10),
     observed:r.observed || '',reach:num(r.reach),market:r.market, views:num(r.views ?? r.playCount ?? r.videoPlayCount ?? r.viewCount ?? r.view_count),
+    objective:r.objective || '',callToAction:r.callToAction || '',paidBy:r.paidBy || '',status:r.status || '',landingPage:url(r.landingPage),
     viewsApproximate:r.viewsApproximate===true,reachApproximate:r.reachApproximate===true,
     viewsObserved:r.viewsObserved || '',viewsSource:r.viewsSource || '',viewsSourceUrl:url(r.viewsSourceUrl),
     metricSource:r.metricSource || (isTopAd?'TikTok Creative Center · Top Ads':isTikTokAd?'TikTok Reklam Kütüphanesi':isAd&&r.observed?'Meta Reklam Kütüphanesi':''),
@@ -150,7 +151,9 @@ function render(){
     const provenance=r.metricSourceUrl?'<a target="_blank" rel="noopener" href="'+esc(r.metricSourceUrl)+'">'+esc(r.metricSource)+'</a>':esc(r.metricSource);
     const viewsProvenance=r.viewsSourceUrl?'<small>İzlenme: <a target="_blank" rel="noopener" href="'+esc(r.viewsSourceUrl)+'">'+esc(r.viewsSource)+'</a> · '+esc(r.viewsObserved)+'</small>':'';
     const signals=[r.days!=null&&`${r.days} gün görülen tarih aralığı`,r.reuse&&`Aynı medya ${r.reuse} reklamda`].filter(Boolean).join(' · ');
-    return '<article>'+preview+'<small>'+esc(r.kind)+' · '+esc(source)+'</small><h3>'+esc(r.brand)+'</h3><p>'+esc(r.title)+'</p><dl class="metric-grid">'+grid+'</dl>'+(signals?'<p class="research-signal">'+esc(signals)+'</p>':'')+'<small>'+esc([r.market,r.date,r.observed&&"Ölçüm "+r.observed,r.conversionSource].filter(Boolean).join(' · '))+'</small><small>'+provenance+'</small>'+viewsProvenance+'<div class="card-actions"><a target="_blank" rel="noopener" href="'+esc(r.url)+'">İçeriği aç ↗</a>'+edit+'</div></article>';
+    const adInfo=[r.objective&&'Hedef: '+r.objective,r.callToAction&&'Buton: '+r.callToAction,r.paidBy&&'Ödeyen: '+r.paidBy,r.status&&'Durum: '+r.status].filter(Boolean).join(' · ');
+    const landing=r.landingPage?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.landingPage)+'">Reklamın yönlendirdiği sayfa ↗</a>':'';
+    return '<article>'+preview+'<small>'+esc(r.kind)+' · '+esc(source)+'</small><h3>'+esc(r.brand)+'</h3><p>'+esc(r.title)+'</p><dl class="metric-grid">'+grid+'</dl>'+(signals?'<p class="research-signal">'+esc(signals)+'</p>':'')+(adInfo?'<small>'+esc(adInfo)+'</small>':'')+'<small>'+esc([r.market,r.date,r.observed&&"Ölçüm "+r.observed,r.conversionSource].filter(Boolean).join(' · '))+'</small><small>'+provenance+'</small>'+viewsProvenance+'<div class="card-actions"><a target="_blank" rel="noopener" href="'+esc(r.url)+'">İçeriği aç ↗</a>'+landing+edit+'</div></article>';
   }).join('')||(filtered.length?'<p>Bu içeriklerde seçilen ölçüm yok.</p>':kind==='Reklam'&&platform==='TIKTOK'?'<p>Bu filtrede TikTok reklam kaydı yok. Reklam API’sini bağlayabilir veya Top Ads verisi aktarabilirsin.</p>':'<p>Bu filtrelerde kayıt yok.</p>');
   observePreviews();
 }
@@ -265,6 +268,7 @@ async function showCollectors(){
     }
   }catch{}
 }
+
 
 
 
