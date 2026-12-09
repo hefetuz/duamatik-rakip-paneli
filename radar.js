@@ -54,6 +54,7 @@ function normalize(r){
     metricSourceUrl:url(r.metricSourceUrl),
     likes:num(r.likes ?? r.likesCount ?? r.diggCount ?? r.likeCount),comments:num(r.comments ?? r.commentsCount ?? r.commentCount ?? r.replyCount),shares:num(r.shares ?? r.shareCount ?? r.retweetCount),
     days:num(r.days),archiveReuse:num(r.archiveReuse),ctrPercent:num(r.ctrPercent),cvrPercent:num(r.cvrPercent),
+    previewTile:Array.isArray(r.previewTile)&&r.previewTile.length===3&&r.previewTile.every((n,i)=>Number.isInteger(n)&&n>=0&&n<[3,4,6][i])?r.previewTile:null,
     remoteVideo:isTikTokAd?tiktokMedia(r.remoteVideo):null,remoteImage:isTikTokAd?tiktokMedia(r.remoteImage):null,
     conversions:r.conversionSource?num(r.conversions):null,conversionSource:String(r.conversionSource || ''),media:(Array.isArray(r.media)?r.media:[]).filter(x=>/^\/artifacts\/reklam-arsivi\/2026-11-21\/medya\/[\w-]+\/[\da-f]+\.(jpg|mp4|webp|png)$/.test(x))};
 }
@@ -87,6 +88,11 @@ function previewMarkup(record){
   const image=record.media.find(x=>!x.endsWith('.mp4'))||record.remoteImage;
   if(video)return '<video controls playsinline preload="none" data-media="'+esc(video)+'"></video>';
   if(image)return '<img loading="lazy" alt="'+esc(record.brand)+' içerik görseli" src="'+esc(image)+'">';
+  if(record.previewTile){
+    const [sheet,column,row]=record.previewTile;
+    const style=`--ad-sheet:url(./ad-previews-${sheet}.jpg);--ad-col:${column*100/3}%;--ad-row:${row*20}%`;
+    return '<a class="ad-preview" style="'+style+'" href="'+esc(record.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(record.brand)+' reklamını Meta’da aç"><span>Meta’da izle ↗</span></a>';
+  }
   const tiktok=/^https:\/\/www\.tiktok\.com\/@[^/]+\/(?:video|photo)\/(\d+)$/.exec(record.url);
   const instagram=/^https:\/\/www\.instagram\.com\/(?:reel|p|tv)\/[\w-]+\/$/.test(record.url);
   const facebook=record.kind==='Paylaşım'&&/^https:\/\/(?:www\.|m\.)?facebook\.com\/(?:.*\/videos\/|reel\/|watch\/)/.test(record.url);

@@ -25,3 +25,6 @@
 .radar .measured-toggle{display:flex;align-items:center;gap:6px;min-height:42px}
 .radar .measured-toggle input{accent-color:#9adeb5}
 .research-signal{margin:0 0 8px;color:#b4e6c6;font-size:13px}
+#feed .ad-preview{position:relative;display:block;aspect-ratio:20/13;border-radius:8px;background:#091513 var(--ad-sheet) var(--ad-col) var(--ad-row)/400% 600% no-repeat}
+#feed .ad-preview span{position:absolute;right:7px;bottom:7px;padding:5px 8px;border-radius:6px;background:#081513ec;color:#fff;font-size:11px;font-weight:700}
+#feed .ad-preview:hover span{background:#caebd3;color:#17382d}
