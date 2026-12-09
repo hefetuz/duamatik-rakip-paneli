@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#091516" />
+    <meta name="description" content="Rakip reklamlarını ve işe yarayan video fikirlerini tek yerde incele." />
+    <title>Kreatif Arşivi · Duamatik</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Ana menü">
+        <a class="brand" href="./" aria-label="Kreatif Arşivi ana sayfa">
+          <span class="brand-mark">✳</span><span>duamatik<span class="brand-sub"> / kreatif arşivi</span></span>
+        </a>
+        <div class="sidebar-group-label">ÇALIŞMA ALANI</div>
+        <nav class="side-nav" aria-label="Koleksiyonlar">
+          <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span> Tüm videolar <span id="navAllCount" class="nav-count">0</span></button>
+          <button class="nav-item" data-view="favorites"><span class="nav-icon">☆</span> Favoriler <span id="navFavoriteCount" class="nav-count">0</span></button>
+          <button class="nav-item" data-view="ready"><span class="nav-icon">◉</span> Uyarlamaya hazır <span id="navReadyCount" class="nav-count">0</span></button>
+        </nav>
+        <div class="sidebar-group-label space-top">PLATFORMLAR</div>
+        <nav class="side-nav" aria-label="Platformlar">
+          <button class="nav-item" data-view="instagram"><span class="platform-dot instagram"></span> Instagram <span id="navInstagramCount" class="nav-count">0</span></button>
+          <button class="nav-item" data-view="facebook"><span class="platform-dot facebook"></span> Facebook <span id="navFacebookCount" class="nav-count">0</span></button>
+          <button class="nav-item" data-view="tiktok"><span class="platform-dot tiktok"></span> TikTok <span id="navTiktokCount" class="nav-count">0</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="local-note"><span class="status-dot"></span><div><strong>Bu cihazda kayıtlı</strong><small>Yedeğini düzenli olarak indir.</small></div></div>
+          <button id="exportBtn" class="quiet-button">↧ &nbsp; JSON yedeği indir</button>
+          <label class="quiet-button import-label">↥ &nbsp; JSON yedeği yükle<input id="importFile" type="file" accept="application/json,.json" hidden /></label>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">✳</span><span>Kreatif Arşivi</span></div>
+          <span class="topbar-caption">RAKİP ARAŞTIRMASI <span class="topbar-separator">/</span> VİDEO KÜTÜPHANESİ</span>
+          <div class="top-actions"><a class="primary-button" href="./radar.html">Rakip paneli →</a><button id="importTextBtn" class="outline-button">Toplu ekle</button><button id="addBtn" class="primary-button"><span>＋</span> Video ekle</button></div>
+        </header>
+
+        <section class="hero" aria-labelledby="pageTitle">
+          <div class="hero-copy"><div class="eyebrow"><span></span> KREATİF RADARI</div><h1 id="pageTitle">İşe yarayanı kaydet.<br /><em>Neden çalıştığını anla.</em></h1><p>Instagram, Facebook ve TikTok’tan bulduğun videoları tek yerde topla. Sadece sayıları değil, Duamatik için çıkaracağın fikri de sakla.</p></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="hero-core">✳</div><span class="art-tag tag-one">HOOK</span><span class="art-tag tag-two">FORMAT</span><span class="art-tag tag-three">İÇGÖRÜ</span></div>
+        </section>
+
+        <section class="overview" aria-label="Arşiv özeti">
+          <div class="stat"><span>Kayıtlı video</span><strong id="totalCount">0</strong><small>Instagram · Facebook · TikTok</small></div>
+          <div class="stat"><span>Ölçüm girilen</span><strong id="measuredCount">0</strong><small>Görüntülenme veya beğeni</small></div>
+          <div class="stat"><span>Uyarlamaya hazır</span><strong id="readyCount">0</strong><small>İşaretlenmiş fikir</small></div>
+          <div class="stat"><span>Favori</span><strong id="favoriteCount">0</strong><small>Öncelikli inceleme</small></div>
+        </section>
+
+        <section class="library" aria-labelledby="libraryTitle">
+          <div class="section-heading"><div><div class="eyebrow muted">KOLEKSİYON</div><h2 id="libraryTitle">Video kütüphanesi <span id="resultCount" class="result-count">0</span></h2></div><span class="section-hint">Her kartı açarak metrik ve kreatif notlarını düzenle.</span></div>
+          <div class="toolbar">
+            <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Marka, konu, hook veya not ara" autocomplete="off" /><kbd>/</kbd></label>
+            <select id="platformFilter" aria-label="Platform filtresi"><option value="all">Tüm platformlar</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option></select>
+            <select id="statusFilter" aria-label="Durum filtresi"><option value="all">Tüm aşamalar</option><option value="inbox">İncelenecek</option><option value="analyzing">Analiz ediliyor</option><option value="ready">Uyarlamaya hazır</option><option value="tested">Test edildi</option></select>
+            <select id="sortSelect" aria-label="Sıralama"><option value="newest">En yeni eklenen</option><option value="views">En çok izlenen</option><option value="engagement">En yüksek etkileşim</option><option value="oldest">En eski eklenen</option></select>
+          </div>
+          <div id="cards" class="card-grid"></div>
+          <div id="emptyState" class="empty-state" hidden><div>⌕</div><h3>Burada henüz video yok</h3><p>Filtreleri temizle veya yeni bir bağlantı ekle.</p><button id="clearFiltersBtn" class="outline-button">Filtreleri temizle</button></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="editorDialog" class="editor-dialog"><form id="videoForm" method="dialog" novalidate>
+      <div class="dialog-header"><div><span class="eyebrow muted">KREATİF KARTI</span><h2 id="dialogTitle">Video ekle</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Kapat">×</button></div>
+      <div class="dialog-scroll">
+        <div class="form-grid"><label class="field full"><span>Video bağlantısı <b>*</b></span><input id="videoUrl" name="url" type="url" required placeholder="Instagram, Facebook veya TikTok bağlantısını yapıştır" /></label><p class="field-hint full">Bağlantı kısaltılır ve aynı video ikinci kez eklenmez.</p>
+          <label class="field"><span>Başlık / hatırlatma</span><input id="videoTitle" name="title" type="text" maxlength="100" placeholder="Örn. arabada bileklik okutma" /></label><label class="field"><span>Rakip / hesap</span><input id="videoBrand" name="brand" type="text" maxlength="80" placeholder="Marka veya @hesap" /></label>
+          <label class="field"><span>Aşama</span><select id="videoStatus" name="status"><option value="inbox">İncelenecek</option><option value="analyzing">Analiz ediliyor</option><option value="ready">Uyarlamaya hazır</option><option value="tested">Test edildi</option></select></label><label class="field"><span>Format / açı</span><select id="videoFormat" name="format"><option value="">Seç</option><option value="UGC">UGC</option><option value="Ürün demosu">Ürün demosu</option><option value="Hediye hikâyesi">Hediye hikâyesi</option><option value="Sorun–çözüm">Sorun–çözüm</option><option value="Öncesi–sonrası">Öncesi–sonrası</option><option value="Eğitici">Eğitici</option><option value="Diğer">Diğer</option></select></label>
+        </div>
+        <div class="form-section-title">Gözlenen performans <span>Boş alanlar bilinmiyor olarak kalır.</span></div>
+        <div class="form-grid metrics-grid"><label class="field"><span>İzlenme</span><input id="videoViews" name="views" type="number" min="0" step="1" inputmode="numeric" placeholder="Bilinmiyor" /></label><label class="field"><span>Beğeni</span><input id="videoLikes" name="likes" type="number" min="0" step="1" inputmode="numeric" placeholder="Bilinmiyor" /></label><label class="field"><span>Yorum</span><input id="videoComments" name="comments" type="number" min="0" step="1" inputmode="numeric" placeholder="Bilinmiyor" /></label><label class="field"><span>Paylaşım</span><input id="videoShares" name="shares" type="number" min="0" step="1" inputmode="numeric" placeholder="Bilinmiyor" /></label><label class="field"><span>Ölçüm tarihi</span><input id="videoMeasuredAt" name="measuredAt" type="date" /></label><label class="field"><span>Yayın tarihi</span><input id="videoPublishedAt" name="publishedAt" type="date" /></label></div>
+        <div class="form-section-title">Neden dikkat çekti?</div>
+        <div class="form-grid"><label class="field full"><span>İlk 3 saniye / hook</span><textarea id="videoHook" name="hook" rows="2" maxlength="500" placeholder="İzleyiciyi durduran ilk cümle veya görüntü"></textarea></label><label class="field full"><span>Kurgu ve ürün gösterimi</span><textarea id="videoStructure" name="structure" rows="2" maxlength="700" placeholder="Kare sırası, ürünün gösterildiği an, ekran kaydı, CTA"></textarea></label><label class="field full"><span>Duamatik’e uyarlama fikri</span><textarea id="videoAdaptation" name="adaptation" rows="2" maxlength="700" placeholder="Biz bunu nasıl daha güçlü yaparız?"></textarea></label><label class="field full"><span>Etiketler</span><input id="videoTags" name="tags" type="text" maxlength="200" placeholder="UGC, araç içi, hediye (virgülle ayır)" /></label></div>
+        <div id="previewPanel" class="preview-panel" hidden><div class="preview-top"><strong>Video önizlemesi</strong><a id="originalLink" target="_blank" rel="noopener noreferrer">Orijinal videoyu aç ↗</a></div><div id="embedMount" class="embed-mount"></div><small>Gömülü oynatıcı platform veya hesap izinleri nedeniyle açılmayabilir.</small></div>
+      </div>
+      <div class="dialog-footer"><div class="dialog-secondary"><button id="favoriteToggle" type="button" class="outline-button" aria-pressed="false">☆ Favorilere ekle</button><button id="deleteBtn" type="button" class="danger-button" hidden>Kaydı sil</button></div><div class="dialog-primary"><button type="button" class="quiet-button" data-close-dialog>Vazgeç</button><button type="submit" class="primary-button">Kaydet</button></div></div>
+    </form></dialog>
+
+    <dialog id="bulkDialog" class="bulk-dialog"><form id="bulkForm" method="dialog"><div class="dialog-header"><div><span class="eyebrow muted">HIZLI EKLE</span><h2>Birden fazla bağlantı ekle</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Kapat">×</button></div><p>Her satıra bir Instagram Reel, Facebook video veya TikTok bağlantısı yapıştır. Tekrarlanan kayıtlar atlanır.</p><textarea id="bulkUrls" rows="9" placeholder="https://www.instagram.com/reel/.../"></textarea><div class="dialog-footer"><span id="bulkHint" class="field-hint"></span><div class="dialog-primary"><button type="button" class="quiet-button" data-close-dialog>Vazgeç</button><button type="submit" class="primary-button">Bağlantıları ekle</button></div></div></form></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+

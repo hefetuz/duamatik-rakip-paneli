@@ -1,0 +1,39 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rakip paneli · Duamatik</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="radar.css"><main class="radar"><header><a href="./arsiv.html">← Kreatif arşivi</a><span>DUAMATİK</span></header><h1>Rakip paneli</h1><form id="discover"><label>Marka veya anahtar kelime<input id="query" placeholder="Örn. Yappy" required></label><button>Rakibi araştır</button></form><div id="sources"></div><details><summary>Veri kaynağı bağla</summary><form id="connect"><label>Herkese açık Apify veri kümesi kimliği<input id="dataset" pattern="[a-zA-Z0-9]{8,40}" required></label><button>Bağla ve güncelle</button></form><p>Instagram, Facebook, TikTok veya X toplayıcının herkese açık veri kümesini bağla. Bu sayfa GitHub Pages üzerinden çalışır. Yeni taramalar için dışarıdan alınan JSON veya herkese açık Apify verisi bağlanabilir.</p><label>Performans raporu yükle <input id="upload" type="file" accept=".json"></label><small>JSON satırları için url, brand, platform, title, views, likes, comments, shares alanları desteklenir. conversions alanı için conversionSource ile rapor kaynağını belirt.</small></details><div id="connected"></div>
+<section class="radar-tools" aria-label="İçerik görünümleri">
+  <div class="view-tabs" role="group" aria-label="İçerik türü">
+    <button type="button" data-kind="Paylaşım" aria-pressed="true">Paylaşımlar</button>
+    <button type="button" data-kind="Reklam" aria-pressed="false">Reklamlar</button>
+  </div>
+  <button type="button" id="addPost">＋ Paylaşım ekle</button>
+</section>
+<p class="placement-note"><strong>Meta Audience Network</strong> Meta reklamlarının iş ortağı uygulamalardaki gösterim yeridir. Karttaki erişim, kaynakta belirtilen pazar için reklam kaydına aittir.</p>
+<section class="evidence" aria-label="Veri kapsamı ve seçim ölçütleri">
+  <p id="adCoverage"></p>
+  <p id="researchGuidance"></p>
+  <div class="source-links">
+    <a href="?tur=reklam&amp;platform=TIKTOK">TikTok reklamları</a>
+    <a href="?tur=paylasim&amp;platform=TIKTOK">TikTok paylaşımları</a>
+    <a href="https://library.tiktok.com/ads" target="_blank" rel="noopener noreferrer">TikTok Reklam Kütüphanesi ↗</a>
+    <a href="https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en" target="_blank" rel="noopener noreferrer">TikTok Top Ads ↗</a>
+  </div>
+</section>
+<dialog id="postDialog"><form id="postForm">
+  <h2>Paylaşım ekle veya güncelle</h2>
+  <label>Video bağlantısı<input name="url" type="url" required placeholder="https://www.tiktok.com/@hesap/video/…"></label>
+  <label>Marka veya hesap<input name="brand" maxlength="100"></label>
+  <label>Başlık<input name="title" maxlength="240"></label>
+  <div class="post-metrics">
+    <label>İzlenme<input name="views" type="number" min="0" step="1"></label>
+    <label>Erişim<input name="reach" type="number" min="0" step="1"></label>
+    <label>Beğeni<input name="likes" type="number" min="0" step="1"></label>
+    <label>Yorum<input name="comments" type="number" min="0" step="1"></label>
+    <label>Paylaşım<input name="shares" type="number" min="0" step="1"></label>
+    <label>Ölçüm tarihi<input name="observed" type="date"></label>
+  </div>
+  <p id="postError" role="alert"></p>
+  <div class="post-actions"><button id="cancelPost" type="button">Vazgeç</button><button type="submit">Kaydet</button></div>
+</form></dialog><section class="filters"><label>Rakip<select id="brand"></select></label><label>Platform<select id="platform"><option value="">Tümü</option></select></label><label>Sırala<select id="order"><option value="date">Yayın tarihi</option><option value="reach">Erişim</option><option value="views">İzlenme</option><option value="engagement">Kayıtlı etkileşim</option><option value="days">Görülen tarih aralığı</option><option value="reuse">Aynı medyayı kullanan reklamlar</option><option value="ctr">Tıklama oranı (CTR)</option><option value="cvr">Dönüşüm oranı (CVR)</option><option value="conversions">Kaynaklı dönüşüm adedi</option></select></label><label class="measured-toggle"><input type="checkbox" id="measuredOnly"> Yalnızca seçili ölçümü olanlar</label></section><p id="coverage"></p><p id="notice" role="status"></p><h2 id="total"></h2><div id="feed"></div></main><script src="radar.js"></script></html>
+
+
+
+
