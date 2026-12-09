@@ -1,0 +1,65 @@
+name: Publish radar and sync TikTok ads
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      search_term:
+        description: "TikTok ad keyword (leave blank to publish only)"
+        type: string
+        default: ""
+      countries:
+        description: "EU country codes separated by spaces"
+        type: string
+        default: "DE FR NL"
+concurrency:
+  group: radar-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Sync TikTok ads
+        if: github.event_name == 'workflow_dispatch' && inputs.search_term != ''
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          SEARCH_TERM: ${{ inputs.search_term }}
+          MARKET_CODES: ${{ inputs.countries }}
+        run: |
+          read -r -a countries <<< "$MARKET_CODES"
+          python3 scripts/radar-ads.py tiktok "$SEARCH_TERM" --countries "${countries[@]}" --output ads-tiktok-api.json
+          if ! git diff --quiet -- ads-tiktok-api.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- ads-tiktok-api.json
+            git commit -m 'Refresh public TikTok ad records'
+            git push origin HEAD:main
+          fi
+      - name: Package only public panel assets
+        run: |
+          mkdir _site
+          git archive HEAD -- .nojekyll '*.html' '*.js' '*.css' '*.json' '*.jpg' | tar -x -C _site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy radar
+        id: deployment
+        uses: actions/deploy-pages@v4

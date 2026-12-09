@@ -222,10 +222,10 @@ el('postForm').onsubmit=event=>{
 };
 (async()=>{try{const res=await fetch('archive.json');if(!res.ok)throw Error();const rows=await res.json();
   const bookmarks=JSON.parse(localStorage.getItem('duamatik-creative-vault-v1')||'null') ?? await (await fetch('reels.json')).json();
-  const [snapshot, live, instagramViews]=await Promise.all(['social-snapshot.json','social-live.json','instagram-reel-views.json'].map(path=>
+  const [snapshot, live, instagramViews, tiktokAds]=await Promise.all(['social-snapshot.json','social-live.json','instagram-reel-views.json','ads-tiktok-api.json'].map(path=>
     fetch(path).then(response=>response.ok?response.json():[]).catch(()=>[])
   ));
-  for(const input of [rows,bookmarks,snapshot,live,local])for(const raw of input){
+  for(const input of [rows,bookmarks,snapshot,live,tiktokAds,local])for(const raw of input){
     const r=normalize(raw);
     if(!r)continue;
     const prior=archive.get(r.url);
@@ -265,6 +265,7 @@ async function showCollectors(){
     }
   }catch{}
 }
+
 
 
 
