@@ -44,7 +44,7 @@ jobs:
           if [[ -n "$SEARCH_TERM" ]]; then
             python3 scripts/radar-ads.py tiktok "$SEARCH_TERM" --countries "${countries[@]}" --output ads-tiktok-api.json
           else
-            python3 scripts/radar-ads.py tiktok "prayer bracelet" --exact --batch-queries "Tap To Pray|Free Luma|ZOX|Yappy|prayer bracelet|Bible verse bracelet|Quran bracelet|Islamic bracelet|bracelet coran" --pages 6 --detail-limit 40 --enrich-existing 100 --countries "${countries[@]}" --output ads-tiktok-api.json
+            python3 scripts/radar-ads.py tiktok "prayer bracelet" --exact --batch-queries "Tap To Pray bracelet|Free Luma Bible bracelet|ZOX Bible bracelet|Yappy Bible bracelet|Lumiira bracelet coran NFC|NFC Bible bracelet|NFC prayer bracelet|NFC Quran bracelet" --pages 6 --detail-limit 40 --enrich-existing 100 --countries "${countries[@]}" --output ads-tiktok-api.json
           fi
           if ! git diff --quiet -- ads-tiktok-api.json; then
             git config user.name 'github-actions[bot]'
