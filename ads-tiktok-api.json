@@ -2596,5 +2596,2410 @@
     "reachApproximate": false,
     "metricSource": "TikTok Commercial Content API",
     "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1874216680015969",
+    "adId": "1874216680015969",
+    "brand": "7551857954320809986",
+    "advertiserBusinessId": "7551857876244054032",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-08-22",
+    "firstShown": "2026-08-22",
+    "lastShown": "2026-08-23",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/e31c073b4fd69935f08f106ae4ff019b/6b1b0d46/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oc2vTFwEizBANy4i6tAw11RK7E3CICQWICmmf3/?a=475769&bti=ODM6N2YuLjY6&&bt=1033&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=NWUzNjY4Omk0aTpkZTtkOEBpajlxdnU5cnNuPDMzbzczNUAuMTNjYzFhNmMxMzUtYWM2YSM2Yy1vMmRzXmthLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143548DE97D3AEE9172001383C&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/e31c073b4fd69935f08f106ae4ff019b/6b1b0d46/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oc2vTFwEizBANy4i6tAw11RK7E3CICQWICmmf3/?a=475769&bti=ODM6N2YuLjY6&&bt=1033&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=NWUzNjY4Omk0aTpkZTtkOEBpajlxdnU5cnNuPDMzbzczNUAuMTNjYzFhNmMxMzUtYWM2YSM2Yy1vMmRzXmthLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143548DE97D3AEE9172001383C&btag=e00088000",
+    "paidBy": "7551857954320809986",
+    "reachLabel": "10K-100K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "12K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "✨Aprovecha la promoción ✅ @Lumiira #ofertasparati #esencialesdeverano #fyp #pantalon #modafeminina ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "audience_targeting": "No",
+      "gender": {
+        "other_genders": true,
+        "female": true,
+        "male": true
+      },
+      "high_spending_power": "No",
+      "video_interactions": "",
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "audience_targeting_exclude": "No",
+      "country": [
+        "ES"
+      ],
+      "operating_systems": [
+        "ALL"
+      ],
+      "cities": [],
+      "number_of_users_targeted": "21.0M-25.7M",
+      "creator_interactions": "",
+      "device_models": [],
+      "interest": "",
+      "languages": [],
+      "provinces": []
+    },
+    "targetedUsers": "21.0M-25.7M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "18-24",
+            "gender": "MALE"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "3K"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "4K",
+            "age": "25-34",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "FEMALE",
+            "unique_users_seen": "2K",
+            "age": "35-44"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "2K"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "45-54"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "2K"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "55+"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "12K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1881995307602946",
+    "adId": "1881995307602946",
+    "brand": "7655538535729987606",
+    "advertiserBusinessId": "7655538533234442256",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-11-16",
+    "firstShown": "2026-11-16",
+    "lastShown": "2026-11-17",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/63f3c3fcfb9b25c4893d8f73de0574c6/6b1b0d30/video/tos/no1a/tos-no1a-ve-0068-no/oQQ6IgLfjJPeAxDV6FLdfmNQKWpIaEDAIHikDd/?a=475769&bti=ODM6N2YuLjY6&&bt=1466&ft=.NpOcInz7ThQ_v2VXq8Zmo&mime_type=video_mp4&rc=N2k8aDk7Omk6ODloNzs1N0Bpam14bG45cjk1ZTMzbzczNUA1MTQzNDMxNi4xYDRfLmFhYSMvNC1yMmRrX3FhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143549817D69B4D496B3012D69&btag=e000b0000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/63f3c3fcfb9b25c4893d8f73de0574c6/6b1b0d30/video/tos/no1a/tos-no1a-ve-0068-no/oQQ6IgLfjJPeAxDV6FLdfmNQKWpIaEDAIHikDd/?a=475769&bti=ODM6N2YuLjY6&&bt=1466&ft=.NpOcInz7ThQ_v2VXq8Zmo&mime_type=video_mp4&rc=N2k8aDk7Omk6ODloNzs1N0Bpam14bG45cjk1ZTMzbzczNUA1MTQzNDMxNi4xYDRfLmFhYSMvNC1yMmRrX3FhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143549817D69B4D496B3012D69&btag=e000b0000",
+    "paidBy": "7655538535729987606",
+    "reachLabel": "10K-100K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "GR": "11K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "GR",
+    "observed": "2026-12-10",
+    "advertiserCountry": "GR",
+    "title": "Lumiira studio & thank me later 💋🛒🪩 #shop #viral #foryoupage❤️❤️ #fy #φυπ ",
+    "objective": "Traffic",
+    "callToAction": "Shop now",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "high_spending_power": "No",
+      "interest": "",
+      "cities": [],
+      "provinces": [],
+      "video_interactions": "",
+      "audience_targeting_exclude": "No",
+      "country": [
+        "GR"
+      ],
+      "device_models": [],
+      "gender": {
+        "other_genders": true,
+        "female": true,
+        "male": true
+      },
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "audience_targeting": "No",
+      "creator_interactions": "",
+      "languages": [],
+      "number_of_users_targeted": "4.5M-5.5M",
+      "operating_systems": [
+        "ALL"
+      ]
+    },
+    "targetedUsers": "4.5M-5.5M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K",
+            "age": "13-17"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "2K",
+            "age": "18-24",
+            "gender": "FEMALE"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "18-24"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "4K"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "2K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "35-44",
+            "gender": "UNKNOWN"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "2K"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "2K"
+          },
+          {
+            "age": "55+",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "GR",
+        "unique_users_seen": "11K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1874678130079745",
+    "adId": "1874678130079745",
+    "brand": "7678681333765242902",
+    "advertiserBusinessId": "7678681325754351617",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-08-27",
+    "firstShown": "2026-08-27",
+    "lastShown": "2026-08-27",
+    "days": 0,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/ff9582cd75191a9d0913e516469316d1/6b1b0d33/video/tos/no1a/tos-no1a-ve-0068-no/osBcf3EEIFgqszkfkJFkQqyJ1uVNEEAaDBCRQ3/?a=475769&bti=ODM6N2YuLjY6&&bt=806&ft=.NpOcInz7ThQ_v2VXq8Zmo&mime_type=video_mp4&rc=M2ZnaDg1Z2U3NjRoZ2c0ZkBpanl0bnU5cnU1ZDMzbzczNUAyYzI0My0tNjExYF9eMC9gYSNuNmRqMmQ0XjVhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143549817D69B4D496B3012D8C&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/ff9582cd75191a9d0913e516469316d1/6b1b0d33/video/tos/no1a/tos-no1a-ve-0068-no/osBcf3EEIFgqszkfkJFkQqyJ1uVNEEAaDBCRQ3/?a=475769&bti=ODM6N2YuLjY6&&bt=806&ft=.NpOcInz7ThQ_v2VXq8Zmo&mime_type=video_mp4&rc=M2ZnaDg1Z2U3NjRoZ2c0ZkBpanl0bnU5cnU1ZDMzbzczNUAyYzI0My0tNjExYF9eMC9gYSNuNmRqMmQ0XjVhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143549817D69B4D496B3012D8C&btag=e000b8000",
+    "paidBy": "7678681333765242902",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "8K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "Bombacho básico y suuuper comodo, genial de precio, talla unica #lumiira #españa #pantalonbombacho #verano #parati ",
+    "objective": "Reach",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "country": [
+        "ES"
+      ],
+      "interest": "",
+      "number_of_users_targeted": "21.0M-25.7M",
+      "operating_systems": [
+        "ALL"
+      ],
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "audience_targeting": "No",
+      "audience_targeting_exclude": "No",
+      "cities": [],
+      "provinces": [],
+      "video_interactions": "",
+      "creator_interactions": "",
+      "languages": [],
+      "device_models": [],
+      "gender": {
+        "other_genders": true,
+        "female": true,
+        "male": true
+      },
+      "high_spending_power": "No"
+    },
+    "targetedUsers": "21.0M-25.7M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "MALE",
+            "unique_users_seen": "0-1K",
+            "age": "18-24"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "18-24",
+            "gender": "UNKNOWN"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "25-34",
+            "gender": "UNKNOWN"
+          },
+          {
+            "gender": "MALE",
+            "unique_users_seen": "0-1K",
+            "age": "35-44"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "2K",
+            "age": "45-54",
+            "gender": "MALE"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "45-54"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "3K"
+          },
+          {
+            "unique_users_seen": "2K",
+            "age": "55+",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "55+",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "8K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1876789471110337",
+    "adId": "1876789471110337",
+    "brand": "7517587816600043542",
+    "advertiserBusinessId": "7517587796077314065",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-09-19",
+    "firstShown": "2026-09-19",
+    "lastShown": "2026-09-22",
+    "days": 3,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/b7b4f1726f8e6827aa87942f915e02d8/6b1b0d4f/video/tos/no1a/tos-no1a-ve-0068-no/oEPYPBDyUACiAc3IQEXH7EA3yWfw41LTBCIgiO/?a=475769&bti=ODM6N2YuLjY6&&bt=813&ft=.NpOcInz7ThP_v2VXq8Zmo&mime_type=video_mp4&rc=aTo5Zjw3ZjdpPDU5Zjw3NkBpamw0N3U5cjY2ZDMzbzczNUAvYS8vMmNeXzExX181X15iYSNvY2xfMmQ0cmRhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143550817D69B4D496B3012DB4&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/b7b4f1726f8e6827aa87942f915e02d8/6b1b0d4f/video/tos/no1a/tos-no1a-ve-0068-no/oEPYPBDyUACiAc3IQEXH7EA3yWfw41LTBCIgiO/?a=475769&bti=ODM6N2YuLjY6&&bt=813&ft=.NpOcInz7ThP_v2VXq8Zmo&mime_type=video_mp4&rc=aTo5Zjw3ZjdpPDU5Zjw3NkBpamw0N3U5cjY2ZDMzbzczNUAvYS8vMmNeXzExX181X15iYSNvY2xfMmQ0cmRhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143550817D69B4D496B3012DB4&btag=e00088000",
+    "paidBy": "7517587816600043542",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "6K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "Conjunto de chándal perfecto para otoño 🍂 muy cómodo y elástico, tenéis más colores en el carrito naranja 🧡 @Lumiira  #conjuntosmujer #chandalmujer #descubretiktokshop #conjuntochandal  #OfertasParaTi ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "operating_systems": [
+        "ALL"
+      ],
+      "cities": [],
+      "creator_interactions": "",
+      "gender": {
+        "female": true,
+        "male": true,
+        "other_genders": true
+      },
+      "high_spending_power": "No",
+      "languages": [],
+      "age": {
+        "55+": true,
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true
+      },
+      "number_of_users_targeted": "20.6M-25.1M",
+      "device_models": [],
+      "interest": "",
+      "audience_targeting": "No",
+      "audience_targeting_exclude": "No",
+      "country": [
+        "ES"
+      ],
+      "provinces": [],
+      "video_interactions": ""
+    },
+    "targetedUsers": "20.6M-25.1M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "MALE",
+            "unique_users_seen": "0-1K",
+            "age": "35-44"
+          },
+          {
+            "unique_users_seen": "2K",
+            "age": "35-44",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "2K"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "55+",
+            "gender": "MALE"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "55+"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "6K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1879473860194321",
+    "adId": "1879473860194321",
+    "brand": "7655538535729987606",
+    "advertiserBusinessId": "7655538533234442256",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-19",
+    "firstShown": "2026-10-19",
+    "lastShown": "2026-10-20",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/925a3f1f11594bea971ca36f1952c1e4/6b1b0d5d/video/tos/no1a/tos-no1a-ve-0068c001-no/oALEd3lQIxmEk41BOVxDfFeRwqAFQTdgGcUqEp/?a=475769&bti=ODM6N2YuLjY6&&bt=930&ft=.NpOcInz7ThP_v2VXq8Zmo&mime_type=video_mp4&rc=NTo4MzQ8aTs6Z2VlOGg6ZEBpMzp1Z205cmR3ZTMzbzczNUBiNmIzLS4xXy8xYWAtMzQzYSNjMjJgMmRrbF5hLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143550817D69B4D496B3012DD8&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/925a3f1f11594bea971ca36f1952c1e4/6b1b0d5d/video/tos/no1a/tos-no1a-ve-0068c001-no/oALEd3lQIxmEk41BOVxDfFeRwqAFQTdgGcUqEp/?a=475769&bti=ODM6N2YuLjY6&&bt=930&ft=.NpOcInz7ThP_v2VXq8Zmo&mime_type=video_mp4&rc=NTo4MzQ8aTs6Z2VlOGg6ZEBpMzp1Z205cmR3ZTMzbzczNUBiNmIzLS4xXy8xYWAtMzQzYSNjMjJgMmRrbF5hLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143550817D69B4D496B3012DD8&btag=e00088000",
+    "paidBy": "7655538535729987606",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "DE": "4K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE",
+    "observed": "2026-12-10",
+    "advertiserCountry": "GR",
+    "title": "& ΤΙΜΕΣ ΠΟΥ ΘΑ ΤΡΙΒΕΙΣ ΤΑ ΜΑΤΙΑ ΣΟΥ! 😱💸 Γιατί στη Lumiira Studio το απίστευτο στυλ δεν χρειάζεται να κοστίζει μια περιουσία! 🛍️ #fy #fyp #μπεςφοργιου #φοργιου #φυπ ",
+    "objective": "Traffic",
+    "callToAction": "Shop now",
+    "subject": "Beauty & Personal Care",
+    "targeting": {
+      "country": [
+        "DE"
+      ],
+      "device_models": [],
+      "interest": "",
+      "provinces": [],
+      "audience_targeting": "No",
+      "audience_targeting_exclude": "No",
+      "number_of_users_targeted": "23.4M-28.5M",
+      "operating_systems": [
+        "ALL"
+      ],
+      "gender": {
+        "other_genders": true,
+        "female": true,
+        "male": true
+      },
+      "languages": [],
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "cities": [],
+      "video_interactions": "",
+      "creator_interactions": "",
+      "high_spending_power": "No"
+    },
+    "targetedUsers": "23.4M-28.5M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "MALE",
+            "unique_users_seen": "0-1K",
+            "age": "25-34"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "25-34",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "35-44",
+            "gender": "UNKNOWN"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "45-54",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "DE",
+        "unique_users_seen": "4K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1877173841917714",
+    "adId": "1877173841917714",
+    "brand": "7687142628575428611",
+    "advertiserBusinessId": "7687142615430463505",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-09-24",
+    "firstShown": "2026-09-24",
+    "lastShown": "2026-09-25",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v16m.tiktokcdn.com/6790803532b7e5a90a2a667dbf71aa98/6b1b0d86/video/tos/no1a/tos-no1a-ve-0068-no/oEFzrWjVZALgLFRgEiUfVjfDIlnfIJ1GILaAQD/?a=475769&bti=ODM6N2YuLjY6&&bt=944&ft=.NpOcInz7ThS_v2VXq8Zmo&mime_type=video_mp4&rc=Mzc4NzppODtkZjllZzM6NkBpajVldGs5cm55ZDMzbzczNUA0M2MwYC8wXjYxMzMyMzJeYSNqLWcvMmRjbW1hLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143551DE97D3AEE917200138D9&btag=e00090000"
+    ],
+    "remoteVideo": "https://v16m.tiktokcdn.com/6790803532b7e5a90a2a667dbf71aa98/6b1b0d86/video/tos/no1a/tos-no1a-ve-0068-no/oEFzrWjVZALgLFRgEiUfVjfDIlnfIJ1GILaAQD/?a=475769&bti=ODM6N2YuLjY6&&bt=944&ft=.NpOcInz7ThS_v2VXq8Zmo&mime_type=video_mp4&rc=Mzc4NzppODtkZjllZzM6NkBpajVldGs5cm55ZDMzbzczNUA0M2MwYC8wXjYxMzMyMzJeYSNqLWcvMmRjbW1hLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143551DE97D3AEE917200138D9&btag=e00090000",
+    "paidBy": "7687142628575428611",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "4K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "Quieres que llegue el otoño?? Conjunto de sport  cómodo para estar en casa y salir a diario. #lumiira #paseo #comodo ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "audience_targeting": "No",
+      "audience_targeting_exclude": "No",
+      "cities": [],
+      "country": [
+        "ES"
+      ],
+      "interest": "",
+      "languages": [],
+      "creator_interactions": "",
+      "high_spending_power": "No",
+      "number_of_users_targeted": "20.6M-25.1M",
+      "video_interactions": "",
+      "device_models": [],
+      "gender": {
+        "female": true,
+        "male": true,
+        "other_genders": true
+      },
+      "operating_systems": [
+        "ALL"
+      ],
+      "provinces": []
+    },
+    "targetedUsers": "20.6M-25.1M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "18-24",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "25-34",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K",
+            "age": "45-54"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "4K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1870925463808146",
+    "adId": "1870925463808146",
+    "brand": "Epi",
+    "advertiserBusinessId": "7535465163185537025",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-07-17",
+    "firstShown": "2026-07-17",
+    "lastShown": "2026-07-18",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/f5d237cb279b4c84344565e2f29df0a4/6b1b0d3a/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/ocTMgKDgAIqJFZIbJkfBRM12zqhfkcEcAEFIGQ/?a=475769&bti=ODM6N2YuLjY6&&bt=2030&ft=.NpOcInz7Ths_v2VXq8Zmo&mime_type=video_mp4&rc=ZTczaTk8aDM6M2czNmc7aUBpM2pyNG85cnd2OzMzbzczNUAyYzIvLjZeXjAxYmJiLmJhYSNmNWUwMmRjYWhhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143551724E35560123030115D2&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/f5d237cb279b4c84344565e2f29df0a4/6b1b0d3a/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/ocTMgKDgAIqJFZIbJkfBRM12zqhfkcEcAEFIGQ/?a=475769&bti=ODM6N2YuLjY6&&bt=2030&ft=.NpOcInz7Ths_v2VXq8Zmo&mime_type=video_mp4&rc=ZTczaTk8aDM6M2czNmc7aUBpM2pyNG85cnd2OzMzbzczNUAyYzIvLjZeXjAxYmJiLmJhYSNmNWUwMmRjYWhhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143551724E35560123030115D2&btag=e000b8000",
+    "paidBy": "Epi",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "3K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "Este conjunto más cómodo no puede ser!🥰 y lo tenéis en más colores😊 #conjunto #SummerOutfit #ttshop #mujeresbellas #verano @Lumiira ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "interest": "",
+      "audience_targeting": "No",
+      "cities": [],
+      "creator_interactions": "",
+      "high_spending_power": "No",
+      "audience_targeting_exclude": "No",
+      "gender": {
+        "female": true,
+        "male": false,
+        "other_genders": false
+      },
+      "languages": [],
+      "provinces": [],
+      "country": [
+        "ES"
+      ],
+      "device_models": [],
+      "operating_systems": [
+        "ALL"
+      ],
+      "video_interactions": "",
+      "age": {
+        "55+": true,
+        "13-17": false,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true
+      },
+      "number_of_users_targeted": "13.1M-16.0M"
+    },
+    "targetedUsers": "13.1M-16.0M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "45-54",
+            "gender": "FEMALE"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "3K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1874303097754689",
+    "adId": "1874303097754689",
+    "brand": "Daniela Garcia Osorio",
+    "advertiserBusinessId": "7013726552630231810",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-08-23",
+    "firstShown": "2026-08-23",
+    "lastShown": "2026-08-25",
+    "days": 2,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/034d19c3fc804402869d38578cb25f60/6b1b0d42/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oMfjQI8MchygDF1fcYDGItzgAgFCLSA3fdDIHE/?a=475769&bti=ODM6N2YuLjY6&&bt=786&ft=.NpOcInz7Ths_v2VXq8Zmo&mime_type=video_mp4&rc=MzQ6NWQ6OjllNGdmMzxnOkBpM2g5OWo5cmZxODMzbzczNUAxLTFiYTEtNjAxNi40YS5hYSM0cWtnMmRrcnNhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143552724E35560123030115EF&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/034d19c3fc804402869d38578cb25f60/6b1b0d42/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oMfjQI8MchygDF1fcYDGItzgAgFCLSA3fdDIHE/?a=475769&bti=ODM6N2YuLjY6&&bt=786&ft=.NpOcInz7Ths_v2VXq8Zmo&mime_type=video_mp4&rc=MzQ6NWQ6OjllNGdmMzxnOkBpM2g5OWo5cmZxODMzbzczNUAxLTFiYTEtNjAxNi40YS5hYSM0cWtnMmRrcnNhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143552724E35560123030115EF&btag=e000b8000",
+    "paidBy": "Daniela Garcia Osorio",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "2K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "@Lumiira #viral #parati #moda #fyp ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "device_models": [],
+      "interest": "",
+      "languages": [],
+      "operating_systems": [
+        "ALL"
+      ],
+      "provinces": [],
+      "video_interactions": "",
+      "audience_targeting_exclude": "No",
+      "cities": [],
+      "country": [
+        "ES"
+      ],
+      "gender": {
+        "other_genders": true,
+        "female": true,
+        "male": true
+      },
+      "audience_targeting": "No",
+      "number_of_users_targeted": "21.0M-25.7M",
+      "high_spending_power": "No",
+      "age": {
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true,
+        "13-17": true,
+        "18-24": true
+      },
+      "creator_interactions": ""
+    },
+    "targetedUsers": "21.0M-25.7M",
+    "reachBreakdowns": [
+      {
+        "unique_users_seen": "2K",
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "18-24",
+            "gender": "MALE"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "18-24",
+            "gender": "UNKNOWN"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K",
+            "age": "25-34"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "35-44",
+            "gender": "MALE"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "35-44"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "45-54",
+            "gender": "MALE"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "MALE",
+            "unique_users_seen": "0-1K",
+            "age": "55+"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "55+"
+          }
+        ],
+        "region": "ES"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1870954053122097",
+    "adId": "1870954053122097",
+    "brand": "1809089918318606",
+    "advertiserBusinessId": "7410032292632084496",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-07-17",
+    "firstShown": "2026-07-17",
+    "lastShown": "2026-07-20",
+    "days": 3,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/f15970edc84dadedc2e3d0083836ea56/6b1b0d5d/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oskBTCyARUpDWUnsQKQRn9fmEAFFNSEqgIEEfY/?a=475769&bti=ODM6N2YuLjY6&&bt=1607&ft=.NpOcInz7Thv_v2VXq8Zmo&mime_type=video_mp4&rc=OWkzOmY6O2Y4M2VlPDwzM0BpMzNtOW05cmluPDMzbzczNUA0L14yNC8wNTExYF4xYjMxYSMvcl5pMmRjZzNhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143553DE97D3AEE9172001393E&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/f15970edc84dadedc2e3d0083836ea56/6b1b0d5d/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oskBTCyARUpDWUnsQKQRn9fmEAFFNSEqgIEEfY/?a=475769&bti=ODM6N2YuLjY6&&bt=1607&ft=.NpOcInz7Thv_v2VXq8Zmo&mime_type=video_mp4&rc=OWkzOmY6O2Y4M2VlPDwzM0BpMzNtOW05cmluPDMzbzczNUA0L14yNC8wNTExYF4xYjMxYSMvcl5pMmRjZzNhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143553DE97D3AEE9172001393E&btag=e00088000",
+    "paidBy": "1809089918318606",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "2K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "Pantalón culotte para ir estilosa y súper cómoda tengas el plan que tengas! Es el pantalón culotte de @Lumiira  #pantalon #tendencia #moda #verano #estilo ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "high_spending_power": "No",
+      "interest": "",
+      "operating_systems": [
+        "ALL"
+      ],
+      "audience_targeting_exclude": "No",
+      "languages": [],
+      "provinces": [],
+      "device_models": [],
+      "gender": {
+        "female": true,
+        "male": true,
+        "other_genders": true
+      },
+      "number_of_users_targeted": "20.6M-25.2M",
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "audience_targeting": "No",
+      "creator_interactions": "",
+      "cities": [],
+      "country": [
+        "ES"
+      ],
+      "video_interactions": ""
+    },
+    "targetedUsers": "20.6M-25.2M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "13-17",
+            "gender": "FEMALE"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "13-17"
+          },
+          {
+            "age": "18-24",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "45-54",
+            "gender": "MALE"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "2K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1868101536183297",
+    "adId": "1868101536183297",
+    "brand": "7567091573347844118",
+    "advertiserBusinessId": "7567091519526813712",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-06-15",
+    "firstShown": "2026-06-15",
+    "lastShown": "2026-06-16",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v58.tiktokcdn.com/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/o4xYBIwBPBVBCb5dAaKF1EjZpQwUiij8EFBtF/?a=475769&bti=ODM6N2YuLjY6&&bt=534&ft=.NpOcInz7Thv_v2VXq8Zmo&mime_type=video_mp4&rc=ZDRmOmZmZmVpPGQ6NTZlZkBpM3U3cXM5cm84OzMzbzczNUA0YjNiX2A1XjIxYS9hLzFjYSMuXmFlMmQ0NmxhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143553DE97D3AEE9172001395C&VExpiration=1796934969&VSignature=MQDk2oTv0PdNA4PGwwDCSg&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v58.tiktokcdn.com/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/o4xYBIwBPBVBCb5dAaKF1EjZpQwUiij8EFBtF/?a=475769&bti=ODM6N2YuLjY6&&bt=534&ft=.NpOcInz7Thv_v2VXq8Zmo&mime_type=video_mp4&rc=ZDRmOmZmZmVpPGQ6NTZlZkBpM3U3cXM5cm84OzMzbzczNUA0YjNiX2A1XjIxYS9hLzFjYSMuXmFlMmQ0NmxhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143553DE97D3AEE9172001395C&VExpiration=1796934969&VSignature=MQDk2oTv0PdNA4PGwwDCSg&btag=e000b8000",
+    "paidBy": "7567091573347844118",
+    "reachLabel": "1K-10K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "2K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "VESTIDO LARGO CON VOLANTE EN V @Lumiira #tiktokshop #vestido #orímoda ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "country": [
+        "ES"
+      ],
+      "provinces": [],
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "audience_targeting_exclude": "No",
+      "high_spending_power": "No",
+      "languages": [],
+      "number_of_users_targeted": "20.5M-25.0M",
+      "audience_targeting": "No",
+      "cities": [],
+      "creator_interactions": "",
+      "gender": {
+        "other_genders": true,
+        "female": true,
+        "male": true
+      },
+      "device_models": [],
+      "interest": "",
+      "operating_systems": [
+        "ALL"
+      ],
+      "video_interactions": ""
+    },
+    "targetedUsers": "20.5M-25.0M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K",
+            "age": "25-34"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "2K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1879316793235666",
+    "adId": "1879316793235666",
+    "brand": "7567091573347844118",
+    "advertiserBusinessId": "7567091519526813712",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-17",
+    "firstShown": "2026-10-17",
+    "lastShown": "2026-10-18",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v16m.tiktokcdn.com/31be76b0571510b758799bea2d2c9df7/6b1b0d5c/video/tos/useast2a/tos-useast2a-ve-0068-euttp/o4fijVPNoW5EILuTGAIcU9ffaP9gpFQDgJMDwi/?a=475769&bti=ODM6N2YuLjY6&&bt=1253&ft=.NpOcInz7ThN_v2VXq8Zmo&mime_type=video_mp4&rc=OmU8ZDdmMzloNDZlNTtnaEBpM2R4aXg5cnBrZTMzZjczNUBhNjAxMTEwX18xMGFhXzYyYSNgNjFnMmRrYzVhLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143554DE97D3AEE91720013984&btag=e00088000"
+    ],
+    "remoteVideo": "https://v16m.tiktokcdn.com/31be76b0571510b758799bea2d2c9df7/6b1b0d5c/video/tos/useast2a/tos-useast2a-ve-0068-euttp/o4fijVPNoW5EILuTGAIcU9ffaP9gpFQDgJMDwi/?a=475769&bti=ODM6N2YuLjY6&&bt=1253&ft=.NpOcInz7ThN_v2VXq8Zmo&mime_type=video_mp4&rc=OmU8ZDdmMzloNDZlNTtnaEBpM2R4aXg5cnBrZTMzZjczNUBhNjAxMTEwX18xMGFhXzYyYSNgNjFnMmRrYzVhLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143554DE97D3AEE91720013984&btag=e00088000",
+    "paidBy": "7567091573347844118",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "0-1K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "Pantalón Bombacho de @Lumiira  #tiktoklive #livehighlights #tiktokshop ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "age": {
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true,
+        "45-54": true,
+        "55+": true
+      },
+      "audience_targeting_exclude": "No",
+      "country": [
+        "ES"
+      ],
+      "audience_targeting": "No",
+      "cities": [],
+      "high_spending_power": "No",
+      "number_of_users_targeted": "20.5M-25.1M",
+      "provinces": [],
+      "creator_interactions": "",
+      "device_models": [],
+      "interest": "",
+      "operating_systems": [
+        "ALL"
+      ],
+      "gender": {
+        "female": true,
+        "male": true,
+        "other_genders": true
+      },
+      "languages": [],
+      "video_interactions": ""
+    },
+    "targetedUsers": "20.5M-25.1M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "age": "13-17",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "18-24",
+            "gender": "MALE"
+          },
+          {
+            "age": "18-24",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K",
+            "age": "55+"
+          },
+          {
+            "age": "55+",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "0-1K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1877069593550114",
+    "adId": "1877069593550114",
+    "brand": "7567091573347844118",
+    "advertiserBusinessId": "7567091519526813712",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-09-23",
+    "firstShown": "2026-09-23",
+    "lastShown": "2026-09-23",
+    "days": 0,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/b40d622ce5dc90279b1d84147a197973/6b1b0de6/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oABZ7KgEQYALE8hI1QiiVUyanVE2P5rARB02x/?a=475769&bti=ODM6N2YuLjY6&&bt=889&ft=.NpOcInz7ThN_v2VXq8Zmo&mime_type=video_mp4&rc=aTZpNTc8Zzo2OmhkMzY0aEBpanVvd3A5cnZmZDMzZjczNUAtLWM2NDEzNmIxLjUwMC9iYSM1X2ZwMmQ0Lm1hLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143554DE97D3AEE917200139A0&btag=e00098000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/b40d622ce5dc90279b1d84147a197973/6b1b0de6/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oABZ7KgEQYALE8hI1QiiVUyanVE2P5rARB02x/?a=475769&bti=ODM6N2YuLjY6&&bt=889&ft=.NpOcInz7ThN_v2VXq8Zmo&mime_type=video_mp4&rc=aTZpNTc8Zzo2OmhkMzY0aEBpanVvd3A5cnZmZDMzZjczNUAtLWM2NDEzNmIxLjUwMC9iYSM1X2ZwMmQ0Lm1hLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143554DE97D3AEE917200139A0&btag=e00098000",
+    "paidBy": "7567091573347844118",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "reachByCountry": {
+      "ES": "0-1K"
+    },
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "ES",
+    "observed": "2026-12-10",
+    "advertiserCountry": "ES",
+    "title": "el vestido que tiene las 3B bueno bonito y barato la calidad q tiene por ese super precio no lo pensaría  mas dale.click al carrito naranja @Lumiira #vestido #enV #tiktokshop ",
+    "objective": "Sales",
+    "subject": "Apparel & Accessories",
+    "targeting": {
+      "age": {
+        "45-54": true,
+        "55+": true,
+        "13-17": true,
+        "18-24": true,
+        "25-34": true,
+        "35-44": true
+      },
+      "device_models": [],
+      "interest": "",
+      "number_of_users_targeted": "20.6M-25.1M",
+      "provinces": [],
+      "cities": [],
+      "creator_interactions": "",
+      "operating_systems": [
+        "ALL"
+      ],
+      "video_interactions": "",
+      "audience_targeting_exclude": "No",
+      "gender": {
+        "other_genders": true,
+        "female": true,
+        "male": true
+      },
+      "high_spending_power": "No",
+      "languages": [],
+      "audience_targeting": "No",
+      "country": [
+        "ES"
+      ]
+    },
+    "targetedUsers": "20.6M-25.1M",
+    "reachBreakdowns": [
+      {
+        "breakdowns": [
+          {
+            "unique_users_seen": "0-1K",
+            "age": "13-17",
+            "gender": "MALE"
+          },
+          {
+            "age": "13-17",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "13-17",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "18-24",
+            "gender": "MALE"
+          },
+          {
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K",
+            "age": "18-24"
+          },
+          {
+            "age": "18-24",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "25-34",
+            "gender": "MALE"
+          },
+          {
+            "age": "25-34",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "25-34",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "35-44",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "45-54",
+            "gender": "UNKNOWN",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "age": "55+",
+            "gender": "MALE",
+            "unique_users_seen": "0-1K"
+          },
+          {
+            "gender": "FEMALE",
+            "unique_users_seen": "0-1K",
+            "age": "55+"
+          },
+          {
+            "unique_users_seen": "0-1K",
+            "age": "55+",
+            "gender": "UNKNOWN"
+          }
+        ],
+        "region": "ES",
+        "unique_users_seen": "0-1K"
+      }
+    ]
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1878230818539586",
+    "adId": "1878230818539586",
+    "brand": "7692458064846258208",
+    "advertiserBusinessId": "7692458050971598900",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-05",
+    "firstShown": "2026-10-05",
+    "lastShown": "2026-10-06",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/c84557075fd0d5b1ed16aae0c70e890f/6b1b0d33/video/tos/useast2a/tos-useast2a-ve-0068-euttp/ooIVDVZITDmBggjhf7EA7FEGgND73hQ0pfKftM/?a=475769&bti=ODM6N2YuLjY6&&bt=662&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=aTc5OTo7ZDY4ZWU6aTY8PEBpM3Fncnk5cjptZTMzZjczNUAuLi4vMzZgXzIxYC9iNmBhYSMyZ2NoMmRzNS5hLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/c84557075fd0d5b1ed16aae0c70e890f/6b1b0d33/video/tos/useast2a/tos-useast2a-ve-0068-euttp/ooIVDVZITDmBggjhf7EA7FEGgND73hQ0pfKftM/?a=475769&bti=ODM6N2YuLjY6&&bt=662&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=aTc5OTo7ZDY4ZWU6aTY8PEBpM3Fncnk5cjptZTMzZjczNUAuLi4vMzZgXzIxYC9iNmBhYSMyZ2NoMmRzNS5hLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e000b8000",
+    "paidBy": "7692458064846258208",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1867830606992609",
+    "adId": "1867830606992609",
+    "brand": "1801814181606414",
+    "advertiserBusinessId": "7380230760764309520",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-06-12",
+    "firstShown": "2026-06-12",
+    "lastShown": "2026-06-13",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/1435d9a03fddc6c98bb11fbab2e20086/6b1b0d2d/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/o0tlHilviVvYbQiE3bBDKZI3AzaBAL5pyIbtJ/?a=475769&bti=ODM6N2YuLjY6&&bt=503&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=Njw1Ojo5PDwzO2g1ZzdoOEBpanFpNXM5cmdwOzMzbzgzNUBhYi5jMC5hNTQxNTFeYzEvYSMyMi0yMmRrb2ZhLS1kLzFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e000b0000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/1435d9a03fddc6c98bb11fbab2e20086/6b1b0d2d/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/o0tlHilviVvYbQiE3bBDKZI3AzaBAL5pyIbtJ/?a=475769&bti=ODM6N2YuLjY6&&bt=503&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=Njw1Ojo5PDwzO2g1ZzdoOEBpanFpNXM5cmdwOzMzbzgzNUBhYi5jMC5hNTQxNTFeYzEvYSMyMi0yMmRrb2ZhLS1kLzFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e000b0000",
+    "paidBy": "1801814181606414",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1877236932333762",
+    "adId": "1877236932333762",
+    "brand": "7567091573347844118",
+    "advertiserBusinessId": "7567091519526813712",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-09-24",
+    "firstShown": "2026-09-24",
+    "lastShown": "2026-09-25",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/0af4ba149c39cb6f8b06f529a1a21e86/6b1b0ddf/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oABZ7KgEQYALE8hI1QiiVUyanVE2P5rARB02x/?a=475769&bti=ODM6N2YuLjY6&&bt=889&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=aTZpNTc8Zzo2OmhkMzY0aEBpanVvd3A5cnZmZDMzZjczNUAtLWM2NDEzNmIxLjUwMC9iYSM1X2ZwMmQ0Lm1hLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00098000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/0af4ba149c39cb6f8b06f529a1a21e86/6b1b0ddf/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oABZ7KgEQYALE8hI1QiiVUyanVE2P5rARB02x/?a=475769&bti=ODM6N2YuLjY6&&bt=889&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=aTZpNTc8Zzo2OmhkMzY0aEBpanVvd3A5cnZmZDMzZjczNUAtLWM2NDEzNmIxLjUwMC9iYSM1X2ZwMmQ0Lm1hLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00098000",
+    "paidBy": "7567091573347844118",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1879207375394497",
+    "adId": "1879207375394497",
+    "brand": "7567091573347844118",
+    "advertiserBusinessId": "7567091519526813712",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-16",
+    "firstShown": "2026-10-16",
+    "lastShown": "2026-10-17",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/8deb6de47b3f50730d98b30f6a7f0047/6b1b0d55/video/tos/useast2a/tos-useast2a-ve-0068-euttp/o4fijVPNoW5EILuTGAIcU9ffaP9gpFQDgJMDwi/?a=475769&bti=ODM6N2YuLjY6&&bt=1253&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=OmU8ZDdmMzloNDZlNTtnaEBpM2R4aXg5cnBrZTMzZjczNUBhNjAxMTEwX18xMGFhXzYyYSNgNjFnMmRrYzVhLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/8deb6de47b3f50730d98b30f6a7f0047/6b1b0d55/video/tos/useast2a/tos-useast2a-ve-0068-euttp/o4fijVPNoW5EILuTGAIcU9ffaP9gpFQDgJMDwi/?a=475769&bti=ODM6N2YuLjY6&&bt=1253&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=OmU8ZDdmMzloNDZlNTtnaEBpM2R4aXg5cnBrZTMzZjczNUBhNjAxMTEwX18xMGFhXzYyYSNgNjFnMmRrYzVhLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00088000",
+    "paidBy": "7567091573347844118",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1882216930186273",
+    "adId": "1882216930186273",
+    "brand": "7518837379000434710",
+    "advertiserBusinessId": "7518837306883833857",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-11-18",
+    "firstShown": "2026-11-18",
+    "lastShown": "2026-11-20",
+    "days": 2,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/7623574fd57c35ea2caec2ece82fb838/6b1b0d76/video/tos/no1a/tos-no1a-ve-0068c001-no/oEei3rAfiLG0AMg36XnfNEAlGIgsesdGRrea9K/?a=475769&bti=ODM6N2YuLjY6&&bt=932&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=OGRoNDxlNDhmaDtlNWQ0M0Bpajp0ZXM5cnV5ZTMzbzczNUBgYTFiMWJhXl8xLWM1NS8tYSNiMGNwMmRzZG5hLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00090000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/7623574fd57c35ea2caec2ece82fb838/6b1b0d76/video/tos/no1a/tos-no1a-ve-0068c001-no/oEei3rAfiLG0AMg36XnfNEAlGIgsesdGRrea9K/?a=475769&bti=ODM6N2YuLjY6&&bt=932&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=OGRoNDxlNDhmaDtlNWQ0M0Bpajp0ZXM5cnV5ZTMzbzczNUBgYTFiMWJhXl8xLWM1NS8tYSNiMGNwMmRzZG5hLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00090000",
+    "paidBy": "7518837379000434710",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1881142680337506",
+    "adId": "1881142680337506",
+    "brand": "7605628230616809494",
+    "advertiserBusinessId": "7605628199405436929",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-11-06",
+    "firstShown": "2026-11-06",
+    "lastShown": "2026-11-07",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/d5921821ff85444006f2838a243365f6/6b1b0d4a/video/tos/no1a/tos-no1a-ve-0068c001-no/osPYE7Q6Iiz378FClp1CsBAAdECUyoXfwAIizI/?a=475769&bti=ODM6N2YuLjY6&&bt=1100&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=PDQ4NzNlNTU6PDNkN2g1O0BpM214OHU5cmZkZTMzbzczNUA2YTE2Nl5hXi4xL2E1Xi5gYSNxZTMxMmRjMWphLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/d5921821ff85444006f2838a243365f6/6b1b0d4a/video/tos/no1a/tos-no1a-ve-0068c001-no/osPYE7Q6Iiz378FClp1CsBAAdECUyoXfwAIizI/?a=475769&bti=ODM6N2YuLjY6&&bt=1100&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=PDQ4NzNlNTU6PDNkN2g1O0BpM214OHU5cmZkZTMzbzczNUA2YTE2Nl5hXi4xL2E1Xi5gYSNxZTMxMmRjMWphLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00088000",
+    "paidBy": "7605628230616809494",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1874681315804193",
+    "adId": "1874681315804193",
+    "brand": "Daniela Garcia Osorio",
+    "advertiserBusinessId": "7013726552630231810",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-08-27",
+    "firstShown": "2026-08-27",
+    "lastShown": "2026-08-28",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/a3489cb714c3a7b4ebf8552d8881c145/6b1b0d3a/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oMQBcpTEMBFEMgRi4zIAeFEFaVDxNngR7fuF8k/?a=475769&bti=ODM6N2YuLjY6&&bt=712&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=N2ZpOjg1ZWVpM2U3OGg3NEBpajk5dnY5cjQ4OTMzbzczNUAvNTEvY2AtNTIxNC02YGBfYSNvZ19iMmRjYWJhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/a3489cb714c3a7b4ebf8552d8881c145/6b1b0d3a/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/oMQBcpTEMBFEMgRi4zIAeFEFaVDxNngR7fuF8k/?a=475769&bti=ODM6N2YuLjY6&&bt=712&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=N2ZpOjg1ZWVpM2U3OGg3NEBpajk5dnY5cjQ4OTMzbzczNUAvNTEvY2AtNTIxNC02YGBfYSNvZ19iMmRjYWJhLS1kMTFzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e000b8000",
+    "paidBy": "Daniela Garcia Osorio",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1872409051310129",
+    "adId": "1872409051310129",
+    "brand": "7669387354720698390",
+    "advertiserBusinessId": "7669387324383592449",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-08-02",
+    "firstShown": "2026-08-02",
+    "lastShown": "2026-08-03",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/3d9e8bfd04cad5611fcbcbf3cdf63af8/6b1b0d42/video/tos/useast2a/tos-useast2a-ve-0068c001-euttp/osEKEHGRQNAf9I7Tgp8AFuTZYGFcIepDfNzf8k/?a=475769&bti=ODM6N2YuLjY6&&bt=1022&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=NTszNmc3OWc0ZWg7PDxoZ0Bpajc7cmw5cjp5PDMzZjczNUBgNC8tNDEyX2MxM2BiMy41YSNfbWgxMmRza2hhLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/3d9e8bfd04cad5611fcbcbf3cdf63af8/6b1b0d42/video/tos/useast2a/tos-useast2a-ve-0068c001-euttp/osEKEHGRQNAf9I7Tgp8AFuTZYGFcIepDfNzf8k/?a=475769&bti=ODM6N2YuLjY6&&bt=1022&ft=.NpOcInz7Thr_v2VXq8Zmo&mime_type=video_mp4&rc=NTszNmc3OWc0ZWg7PDxoZ0Bpajc7cmw5cjp5PDMzZjczNUBgNC8tNDEyX2MxM2BiMy41YSNfbWgxMmRza2hhLS1kMTNzcw%3D%3D&vvpl=1&l=20261210143547817D69B4D496B3012CD3&btag=e00088000",
+    "paidBy": "7669387354720698390",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1881093678219313",
+    "adId": "1881093678219313",
+    "brand": "7605628230616809494",
+    "advertiserBusinessId": "7605628199405436929",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-11-06",
+    "firstShown": "2026-11-06",
+    "lastShown": "2026-11-06",
+    "days": 0,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/37c96b56d9bd5e93dce91442d3de2add/6b1b0d4b/video/tos/no1a/tos-no1a-ve-0068c001-no/osPYE7Q6Iiz378FClp1CsBAAdECUyoXfwAIizI/?a=475769&bti=ODM6N2YuLjY6&&bt=1100&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=PDQ4NzNlNTU6PDNkN2g1O0BpM214OHU5cmZkZTMzbzczNUA2YTE2Nl5hXi4xL2E1Xi5gYSNxZTMxMmRjMWphLS1kMTFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/37c96b56d9bd5e93dce91442d3de2add/6b1b0d4b/video/tos/no1a/tos-no1a-ve-0068c001-no/osPYE7Q6Iiz378FClp1CsBAAdECUyoXfwAIizI/?a=475769&bti=ODM6N2YuLjY6&&bt=1100&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=PDQ4NzNlNTU6PDNkN2g1O0BpM214OHU5cmZkZTMzbzczNUA2YTE2Nl5hXi4xL2E1Xi5gYSNxZTMxMmRjMWphLS1kMTFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000",
+    "paidBy": "7605628230616809494",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1881691338841137",
+    "adId": "1881691338841137",
+    "brand": "7689902675252477974",
+    "advertiserBusinessId": "7689902656474775553",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-11-12",
+    "firstShown": "2026-11-12",
+    "lastShown": "2026-11-13",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/0694c40f194436f427eb032deec3f15d/6b1b0d4c/video/tos/no1a/tos-no1a-ve-0068-no/o8XuBiCnBnuaPB0BHEwnA6akBHiQA4dYZxclI/?a=475769&bti=ODM6N2YuLjY6&&bt=571&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=OTM7aTUzO2hoO2U6NTY5ZEBpajo1cWs5cnRqZTMzbzgzNUAwYTY2LzYyXjQxY2JhLl81YSNncWItMmQ0YmdhLS1kLzFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/0694c40f194436f427eb032deec3f15d/6b1b0d4c/video/tos/no1a/tos-no1a-ve-0068-no/o8XuBiCnBnuaPB0BHEwnA6akBHiQA4dYZxclI/?a=475769&bti=ODM6N2YuLjY6&&bt=571&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=OTM7aTUzO2hoO2U6NTY5ZEBpajo1cWs5cnRqZTMzbzgzNUAwYTY2LzYyXjQxY2JhLl81YSNncWItMmQ0YmdhLS1kLzFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000",
+    "paidBy": "7689902675252477974",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1872804220581058",
+    "adId": "1872804220581058",
+    "brand": "7609119764627062806",
+    "advertiserBusinessId": "7609119734390587408",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-08-06",
+    "firstShown": "2026-08-06",
+    "lastShown": "2026-08-07",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/da9bd181fc831038f7759fb955906560/6b1b0d33/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/o8TBAZDkIiB02N5DHiiivA5ElQa4Y92Bvv6n3/?a=475769&bti=ODM6N2YuLjY6&&bt=1063&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=OmlpaWQzZjM6ZDUzZDRmNEBpanB5aHE5cnNoPDMzbzgzNUBiM2NhXjRhX2MxYC9iXzEuYSMuYWFxMmRrMm5hLS1kLzFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/da9bd181fc831038f7759fb955906560/6b1b0d33/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/o8TBAZDkIiB02N5DHiiivA5ElQa4Y92Bvv6n3/?a=475769&bti=ODM6N2YuLjY6&&bt=1063&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=OmlpaWQzZjM6ZDUzZDRmNEBpanB5aHE5cnNoPDMzbzgzNUBiM2NhXjRhX2MxYC9iXzEuYSMuYWFxMmRrMm5hLS1kLzFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e000b8000",
+    "paidBy": "7609119764627062806",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1878941665352786",
+    "adId": "1878941665352786",
+    "brand": "7567091573347844118",
+    "advertiserBusinessId": "7567091519526813712",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-13",
+    "firstShown": "2026-10-13",
+    "lastShown": "2026-10-14",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/a743aeb497395747f5b41ebda646da21/6b1b0de0/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oABZ7KgEQYALE8hI1QiiVUyanVE2P5rARB02x/?a=475769&bti=ODM6N2YuLjY6&&bt=889&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=aTZpNTc8Zzo2OmhkMzY0aEBpanVvd3A5cnZmZDMzZjczNUAtLWM2NDEzNmIxLjUwMC9iYSM1X2ZwMmQ0Lm1hLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00098000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/a743aeb497395747f5b41ebda646da21/6b1b0de0/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oABZ7KgEQYALE8hI1QiiVUyanVE2P5rARB02x/?a=475769&bti=ODM6N2YuLjY6&&bt=889&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=aTZpNTc8Zzo2OmhkMzY0aEBpanVvd3A5cnZmZDMzZjczNUAtLWM2NDEzNmIxLjUwMC9iYSM1X2ZwMmQ0Lm1hLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00098000",
+    "paidBy": "7567091573347844118",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1878443968545873",
+    "adId": "1878443968545873",
+    "brand": "1797606494879759",
+    "advertiserBusinessId": "7362996054230433809",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-08",
+    "firstShown": "2026-10-08",
+    "lastShown": "2026-10-08",
+    "days": 0,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/665d16a66705f1ed6f9cc6e8e97337fa/6b1b0d4b/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oofOgYwn3MA1dfQTA3XVNGqAbRlAGGUfRz86fQ/?a=475769&bti=ODM6N2YuLjY6&&bt=839&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZjY4ZDdmNmc0aDVnZTc0aEBpM2ttaXQ5cnB1ZDMzZjczNUAzX19eM2NfXzQxLTEuMTMwYSNqZnNqMmRzZ3NhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/665d16a66705f1ed6f9cc6e8e97337fa/6b1b0d4b/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oofOgYwn3MA1dfQTA3XVNGqAbRlAGGUfRz86fQ/?a=475769&bti=ODM6N2YuLjY6&&bt=839&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZjY4ZDdmNmc0aDVnZTc0aEBpM2ttaXQ5cnB1ZDMzZjczNUAzX19eM2NfXzQxLTEuMTMwYSNqZnNqMmRzZ3NhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000",
+    "paidBy": "1797606494879759",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1878443968545905",
+    "adId": "1878443968545905",
+    "brand": "1797606494879759",
+    "advertiserBusinessId": "7362996054230433809",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-08",
+    "firstShown": "2026-10-08",
+    "lastShown": "2026-10-08",
+    "days": 0,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/a94f9c4672841c53cf40c5fbf7518a8d/6b1b0d62/video/tos/useast2a/tos-useast2a-ve-0068c001-euttp/oACR3eh9vADGG1FEQfpIAvGYENeLIBdyqf45IS/?a=475769&bti=ODM6N2YuLjY6&&bt=667&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZDxkNWY4ODQ4OGRmZmU8NEBpanl5OnQ5cjhqZDMzZjczNUAtMC40YmFiNV4xYzM1YzYyYSNvYzJjMmRzcnJhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00090000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/a94f9c4672841c53cf40c5fbf7518a8d/6b1b0d62/video/tos/useast2a/tos-useast2a-ve-0068c001-euttp/oACR3eh9vADGG1FEQfpIAvGYENeLIBdyqf45IS/?a=475769&bti=ODM6N2YuLjY6&&bt=667&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZDxkNWY4ODQ4OGRmZmU8NEBpanl5OnQ5cjhqZDMzZjczNUAtMC40YmFiNV4xYzM1YzYyYSNvYzJjMmRzcnJhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00090000",
+    "paidBy": "1797606494879759",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1879477771791538",
+    "adId": "1879477771791538",
+    "brand": "7567091573347844118",
+    "advertiserBusinessId": "7567091519526813712",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-19",
+    "firstShown": "2026-10-19",
+    "lastShown": "2026-10-20",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/4f65e6e22bbda29966e8d2c0e8d7b7d6/6b1b0d56/video/tos/useast2a/tos-useast2a-ve-0068-euttp/o4fijVPNoW5EILuTGAIcU9ffaP9gpFQDgJMDwi/?a=475769&bti=ODM6N2YuLjY6&&bt=1253&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=OmU8ZDdmMzloNDZlNTtnaEBpM2R4aXg5cnBrZTMzZjczNUBhNjAxMTEwX18xMGFhXzYyYSNgNjFnMmRrYzVhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/4f65e6e22bbda29966e8d2c0e8d7b7d6/6b1b0d56/video/tos/useast2a/tos-useast2a-ve-0068-euttp/o4fijVPNoW5EILuTGAIcU9ffaP9gpFQDgJMDwi/?a=475769&bti=ODM6N2YuLjY6&&bt=1253&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=OmU8ZDdmMzloNDZlNTtnaEBpM2R4aXg5cnBrZTMzZjczNUBhNjAxMTEwX18xMGFhXzYyYSNgNjFnMmRrYzVhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000",
+    "paidBy": "7567091573347844118",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1878485045265042",
+    "adId": "1878485045265042",
+    "brand": "1797606494879759",
+    "advertiserBusinessId": "7362996054230433809",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-10-08",
+    "firstShown": "2026-10-08",
+    "lastShown": "2026-10-09",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/665d16a66705f1ed6f9cc6e8e97337fa/6b1b0d4b/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oofOgYwn3MA1dfQTA3XVNGqAbRlAGGUfRz86fQ/?a=475769&bti=ODM6N2YuLjY6&&bt=839&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZjY4ZDdmNmc0aDVnZTc0aEBpM2ttaXQ5cnB1ZDMzZjczNUAzX19eM2NfXzQxLTEuMTMwYSNqZnNqMmRzZ3NhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/665d16a66705f1ed6f9cc6e8e97337fa/6b1b0d4b/video/tos/useast2a/tos-useast2a-ve-0068-euttp/oofOgYwn3MA1dfQTA3XVNGqAbRlAGGUfRz86fQ/?a=475769&bti=ODM6N2YuLjY6&&bt=839&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZjY4ZDdmNmc0aDVnZTc0aEBpM2ttaXQ5cnB1ZDMzZjczNUAzX19eM2NfXzQxLTEuMTMwYSNqZnNqMmRzZ3NhLS1kMTNzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e00088000",
+    "paidBy": "1797606494879759",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
+  },
+  {
+    "url": "https://library.tiktok.com/ads/detail/?ad_id=1867803619404801",
+    "adId": "1867803619404801",
+    "brand": "Epi",
+    "advertiserBusinessId": "7535465163185537025",
+    "platform": "TikTok",
+    "kind": "Reklam",
+    "searchQueries": [
+      "Lumiira"
+    ],
+    "date": "2026-06-12",
+    "firstShown": "2026-06-12",
+    "lastShown": "2026-06-13",
+    "days": 1,
+    "status": "active",
+    "statusStatement": "N/A",
+    "videoUrls": [
+      "https://v77.tiktokcdn.com/ff86562fb13750569a8abbe182d53ff7/6b1b0d36/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/ocTMgKDgAIqJFZIbJkfBRM12zqhfkcEcAEFIGQ/?a=475769&bti=ODM6N2YuLjY6&&bt=2030&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZTczaTk8aDM6M2czNmc7aUBpM2pyNG85cnd2OzMzbzczNUAyYzIvLjZeXjAxYmJiLmJhYSNmNWUwMmRjYWhhLS1kMTFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e000b8000"
+    ],
+    "remoteVideo": "https://v77.tiktokcdn.com/ff86562fb13750569a8abbe182d53ff7/6b1b0d36/video/tos/useast2a/tos-useast2a-ve-68c810-euttp/ocTMgKDgAIqJFZIbJkfBRM12zqhfkcEcAEFIGQ/?a=475769&bti=ODM6N2YuLjY6&&bt=2030&ft=.NpOcInz7Thj_v2VXq8Zmo&mime_type=video_mp4&rc=ZTczaTk8aDM6M2czNmc7aUBpM2pyNG85cnd2OzMzbzczNUAyYzIvLjZeXjAxYmJiLmJhYSNmNWUwMmRjYWhhLS1kMTFzcw%3D%3D&vvpl=1&l=202612101435476CC902E0FC1BF001219A&btag=e000b8000",
+    "paidBy": "Epi",
+    "reachLabel": "0-1K",
+    "reachApproximate": false,
+    "metricSource": "TikTok Commercial Content API",
+    "metricSourceUrl": "https://developers.tiktok.com/docs/en/commercial-content-api-query-ads",
+    "market": "DE, FR, NL, GB, IT",
+    "observed": "2026-12-10"
   }
 ]
