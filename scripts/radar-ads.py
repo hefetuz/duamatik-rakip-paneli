@@ -230,6 +230,28 @@ def tiktok_details(row, token):
     return row
 
 
+OFFICIAL_DOMAINS = {
+    "Lumiira": ("lumiira.fr",),
+    "Tap To Pray": ("taptopray.com",),
+    "Yappy": ("yappybracelets.com",),
+    "ZOX": ("zox.co",),
+    "Free Luma": ("freelumabracelets.com",),
+}
+
+
+def unrelated_brand_result(row):
+    queries = row.get("searchQueries") or []
+    for name, domains in OFFICIAL_DOMAINS.items():
+        if name not in queries:
+            continue
+        brand = str(row.get("brand") or "").casefold().strip()
+        landing = str(row.get("landingPage") or "").casefold()
+        if brand == name.casefold() or any(domain in landing for domain in domains):
+            continue
+        return True
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("source", choices=["meta", "tiktok"])
@@ -266,6 +288,8 @@ def main():
         args._reach_sample_logged = False
         try:
             for row in fetch(args, token):
+                if args.batch_queries and unrelated_brand_result(row):
+                    continue
                 row["observed"] = date.today().isoformat()
                 old = rows.get(row["url"])
                 if old:
@@ -293,7 +317,7 @@ def main():
         print(f"TikTok reklam ayrıntısı: {detailed}/{min(len(rows), args.detail_limit)} kayıt.")
     output = args.output or ROOT / f"ads-{args.source}-api.json"
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else []
-    previous = [row for row in previous if "Lumiira" not in row.get("searchQueries", [])]
+    previous = [row for row in previous if not unrelated_brand_result(row)]
     by_url = {row["url"]: row for row in previous}
     for link, row in rows.items():
         prior = by_url.get(link) or {}
