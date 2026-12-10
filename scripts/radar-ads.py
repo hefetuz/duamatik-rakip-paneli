@@ -252,6 +252,14 @@ def unrelated_brand_result(row):
     return False
 
 
+def verified_nfc_faith_bracelet(row):
+    text = " ".join(str(row.get(key) or "") for key in ("title", "landingPage", "subject")).casefold()
+    bracelet = re.search(r"bracelet|wristband|bileklik|armband|bangle", text)
+    faith = re.search(r"prayer|bible|verse|scripture|quran|coran|dua|ayet|namaz", text)
+    tap = re.search(r"\bnfc\b|\btap\b|scan|phone|telefon|dokundur|interactive", text)
+    return bool(bracelet and faith and tap)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("source", choices=["meta", "tiktok"])
@@ -316,6 +324,8 @@ def main():
             except RuntimeError as error:
                 print(f"Ayrıntı alınamadı {row.get('adId')}: {error}")
         print(f"TikTok reklam ayrıntısı: {detailed}/{min(len(rows), args.detail_limit)} kayıt.")
+        rows = {link: {**row, "scope": "nfc-faith-bracelet"} for link, row in rows.items() if verified_nfc_faith_bracelet(row)}
+        print(f"NFC ayet/dua bilekliği doğrulanan reklam: {len(rows)}.")
     output = args.output or ROOT / f"ads-{args.source}-api.json"
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else []
     previous = [row for row in previous if not unrelated_brand_result(row)]
