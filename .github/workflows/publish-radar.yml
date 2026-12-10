@@ -44,17 +44,7 @@ jobs:
           if [[ -n "$SEARCH_TERM" ]]; then
             python3 scripts/radar-ads.py tiktok "$SEARCH_TERM" --countries "${countries[@]}" --output ads-tiktok-api.json
           else
-            terms=("Lumiira" "Tap To Pray" "Yappy" "ZOX" "Free Luma" "prayer bracelet" "Bible bracelet" "Quran bracelet" "Islamic bracelet")
-            succeeded=0
-            for term in "${terms[@]}"; do
-              echo "Araştırılan terim: $term"
-              if python3 scripts/radar-ads.py tiktok "$term" --exact --pages 4 --detail-limit 12 --countries "${countries[@]}" --output ads-tiktok-api.json; then
-                succeeded=$((succeeded + 1))
-              else
-                echo "::warning::TikTok sorgusu başarısız oldu: $term"
-              fi
-            done
-            if (( succeeded == 0 )); then exit 1; fi
+            python3 scripts/radar-ads.py tiktok "prayer bracelet" --exact --batch-queries "Tap To Pray|Free Luma|ZOX|Yappy|prayer bracelet|Bible verse bracelet|Quran bracelet|Islamic bracelet|bracelet coran" --pages 6 --detail-limit 40 --countries "${countries[@]}" --output ads-tiktok-api.json
           fi
           if ! git diff --quiet -- ads-tiktok-api.json; then
             git config user.name 'github-actions[bot]'
