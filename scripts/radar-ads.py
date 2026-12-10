@@ -108,16 +108,18 @@ def parse_reach(reach):
         return None, None, False
     raw = reach.get("unique_users_seen") or reach.get("unique_user_seen")
     label = str(raw).strip() if raw is not None else ""
-    match = re.fullmatch(r"(\d+(?:\.\d+)?)([KMB]?)", label.upper())
-    if not match:
-        return None, label or None, False
-    scale = {"": 1, "K": 1000, "M": 1000000, "B": 1000000000}[match[2]]
-    return round(float(match[1]) * scale), label, bool(match[2])
+    if not label:
+        return None, None, False
+    exact = re.fullmatch(r"(\d+(?:\.\d+)?)([KMB]?)", label.upper())
+    if exact:
+        scale = {"": 1, "K": 1000, "M": 1000000, "B": 1000000000}[exact[2]]
+        return round(float(exact[1]) * scale), label, bool(exact[2])
+    return None, label, True
 
 
 def tiktok_pages(args, token):
     last = date.today() - timedelta(days=1)
-    period = {"min": (last - timedelta(days=179)).strftime("%Y%m%d"), "max": last.strftime("%Y%m%d")}
+    period = {"min": (last - timedelta(days=364)).strftime("%Y%m%d"), "max": last.strftime("%Y%m%d")}
     query = {"search_term": args.query, "search_type": "exact_phrase" if args.exact else "fuzzy_phrase",
              "max_count": 10, "filters": {"ad_published_date_range": period, "country_code_list": args.countries}}
     for page in range(args.pages):
@@ -236,6 +238,7 @@ def main():
     parser.add_argument("--pages", type=int, choices=range(1, 101), default=10, metavar="1-100")
     parser.add_argument("--detail-limit", type=int, choices=range(0, 101), default=30, metavar="0-100")
     parser.add_argument("--exact", action="store_true", help="Tam ifade eşleşmesiyle ara")
+    parser.add_argument("--batch-queries", default="", help="Bir kez token alarak | ile ayrılmış terimleri sorgula")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.query.strip() or (args.source == "tiktok" and len(args.query) > 50):
@@ -255,11 +258,28 @@ def main():
         parser.exit(2, f"{required} ayarlanmamış. Mevcut arşiv korundu.\n")
 
     fetch = {"meta": meta_pages, "tiktok": tiktok_pages}[args.source]
-    try:
-        rows = {row["url"]: {**row, "observed": date.today().isoformat()} for row in fetch(args, token)}
-    except RuntimeError as error:
-        parser.exit(1, f"{error} Mevcut arşiv korundu.\n")
-    print(f"{args.source}: {len(rows)} reklam, {sum(r['reach'] is not None for r in rows.values())} erişim ölçümü.")
+    queries = [term.strip() for term in (args.batch_queries.split("|") if args.batch_queries else [args.query]) if term.strip()]
+    rows = {}
+    failed = []
+    for term in queries:
+        args.query = term
+        args._reach_sample_logged = False
+        try:
+            for row in fetch(args, token):
+                row["observed"] = date.today().isoformat()
+                old = rows.get(row["url"])
+                if old:
+                    row["searchQueries"] = list(dict.fromkeys(old.get("searchQueries", []) + row.get("searchQueries", [])))
+                rows[row["url"]] = {**(old or {}), **row}
+        except RuntimeError as error:
+            failed.append(f"{term}: {error}")
+            continue
+        print(f"{term}: {sum(term in r.get('searchQueries', []) for r in rows.values())} reklam.")
+    if failed:
+        print("Başarısız sorgular: " + " | ".join(failed))
+    if not rows and failed:
+        parser.exit(1, "Hiçbir TikTok sorgusu tamamlanamadı; mevcut arşiv korundu.\n")
+    print(f"{args.source}: {len(rows)} reklam, {sum(r.get('reach') is not None or bool(r.get('reachLabel')) for r in rows.values())} erişim aralığı veya değeri.")
     if not rows:
         return
     if args.source == "tiktok":
@@ -268,11 +288,12 @@ def main():
             try:
                 tiktok_details(row, token)
                 detailed += 1
-            except RuntimeError:
-                continue
+            except RuntimeError as error:
+                print(f"Ayrıntı alınamadı {row.get('adId')}: {error}")
         print(f"TikTok reklam ayrıntısı: {detailed}/{min(len(rows), args.detail_limit)} kayıt.")
     output = args.output or ROOT / f"ads-{args.source}-api.json"
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else []
+    previous = [row for row in previous if "Lumiira" not in row.get("searchQueries", [])]
     by_url = {row["url"]: row for row in previous}
     for link, row in rows.items():
         prior = by_url.get(link) or {}
