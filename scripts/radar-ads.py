@@ -261,6 +261,7 @@ def main():
     parser.add_argument("--detail-limit", type=int, choices=range(0, 101), default=30, metavar="0-100")
     parser.add_argument("--exact", action="store_true", help="Tam ifade eşleşmesiyle ara")
     parser.add_argument("--batch-queries", default="", help="Bir kez token alarak | ile ayrılmış terimleri sorgula")
+    parser.add_argument("--enrich-existing", type=int, default=0, help="Mevcut reklamların eksik ayrıntılarını tamamla")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.query.strip() or (args.source == "tiktok" and len(args.query) > 50):
@@ -304,7 +305,7 @@ def main():
     if not rows and failed:
         parser.exit(1, "Hiçbir TikTok sorgusu tamamlanamadı; mevcut arşiv korundu.\n")
     print(f"{args.source}: {len(rows)} reklam, {sum(r.get('reach') is not None or bool(r.get('reachLabel')) for r in rows.values())} erişim aralığı veya değeri.")
-    if not rows:
+    if not rows and not args.enrich_existing:
         return
     if args.source == "tiktok":
         detailed = 0
@@ -318,6 +319,23 @@ def main():
     output = args.output or ROOT / f"ads-{args.source}-api.json"
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else []
     previous = [row for row in previous if not unrelated_brand_result(row)]
+    if args.source == "tiktok" and args.enrich_existing:
+        enriched = 0
+        for prior in previous:
+            if enriched >= args.enrich_existing:
+                break
+            if prior.get("reachLabel") or prior.get("reach") is not None:
+                continue
+            ident = re.search(r"ad_id=(\d+)", str(prior.get("url") or ""))
+            if not ident:
+                continue
+            prior["adId"] = ident.group(1)
+            try:
+                tiktok_details(prior, token)
+                enriched += 1
+            except RuntimeError as error:
+                print(f"Eski reklam ayrıntısı alınamadı {ident.group(1)}: {error}")
+        print(f"Mevcut reklamlardan {enriched} kayıt zenginleştirildi.")
     by_url = {row["url"]: row for row in previous}
     for link, row in rows.items():
         prior = by_url.get(link) or {}
