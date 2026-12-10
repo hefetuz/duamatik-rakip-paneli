@@ -7,6 +7,9 @@ let requestedPlatform = new URLSearchParams(location.search).get('platform') || 
 let mediaObserver;
 const placements = {AUDIENCE_NETWORK:'Meta Audience Network (iş ortağı uygulamalar)',MESSENGER:'Messenger'};
 const platformNames = {TIKTOK:'TikTok',INSTAGRAM:'Instagram',FACEBOOK:'Facebook',X:'X',...placements};
+const trackedBrands = ['Free Luma','Lumiira','Tap To Pray','Yappy','ZOX'];
+const isTracked = brand => trackedBrands.some(name=>name.toLocaleLowerCase('tr-TR')===String(brand||'').toLocaleLowerCase('tr-TR'));
+const readableBrand = r => /^\d{12,22}$/.test(String(r.brand||'')) ? (r.paidBy && !/^\d{12,22}$/.test(String(r.paidBy)) ? r.paidBy : 'Reklamveren '+String(r.brand).slice(-6)) : (r.brand || r.brandName || r.ownerUsername || r.authorMeta?.name || r.author?.userName || r.pageName || 'Hesap belirtilmedi');
 const num = value => value == null || value === '' || !Number.isFinite(Number(value)) || Number(value)<0 ? null : Number(value);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function url(value){
@@ -44,11 +47,12 @@ function normalize(r){
     parsed.hash='';
     parsed.pathname=parsed.pathname.replace(/\/$/,'');
   }
-  return {url:parsed.href,brand:r.brand || r.brandName || r.ownerUsername || r.authorMeta?.name || r.author?.userName || r.pageName || 'Hesap belirtilmedi',
+  return {url:parsed.href,brand:readableBrand(r),
     platform:isTikTokAd?'TikTok':r.platform || ({'x.com':'X','twitter.com':'X','instagram.com':'Instagram','tiktok.com':'TikTok','facebook.com':'Facebook'}[host] || host),
     title:r.title || r.adTitle || r.caption || r.text || r.description || '', kind:isAd?'Reklam':'Paylaşım',date:String(r.date || r.timestamp || r.createTimeISO || '').slice(0,10),
-    observed:r.observed || '',reach:num(r.reach),market:r.market, views:num(r.views ?? r.playCount ?? r.videoPlayCount ?? r.viewCount ?? r.view_count),
-    objective:r.objective || '',callToAction:r.callToAction || '',paidBy:r.paidBy || '',status:r.status || '',landingPage:url(r.landingPage),
+    observed:r.observed || '',reach:num(r.reach),reachLabel:String(r.reachLabel || ''),market:r.market,searchQueries:Array.isArray(r.searchQueries)?r.searchQueries.filter(x=>typeof x==='string'):[], views:num(r.views ?? r.playCount ?? r.videoPlayCount ?? r.viewCount ?? r.view_count),
+    objective:r.objective || '',callToAction:r.callToAction || '',paidBy:r.paidBy || '',status:r.status || '',statusStatement:r.statusStatement || '',landingPage:url(r.landingPage),
+    firstShown:r.firstShown || '',lastShown:r.lastShown || '',advertiserBusinessId:String(r.advertiserBusinessId || ''),advertiserCountry:r.advertiserCountry || '',advertiserProfile:url(r.advertiserProfile),advertiserFollowers:num(r.advertiserFollowers),targeting:r.targeting&&typeof r.targeting==='object'?r.targeting:null,targetedUsers:r.targetedUsers || '',reachByCountry:r.reachByCountry&&typeof r.reachByCountry==='object'?r.reachByCountry:null,videoUrls:Array.isArray(r.videoUrls)?r.videoUrls:[],imageUrls:Array.isArray(r.imageUrls)?r.imageUrls:[],
     viewsApproximate:r.viewsApproximate===true,reachApproximate:r.reachApproximate===true,
     viewsObserved:r.viewsObserved || '',viewsSource:r.viewsSource || '',viewsSourceUrl:url(r.viewsSourceUrl),
     metricSource:r.metricSource || (isTopAd?'TikTok Creative Center · Top Ads':isTikTokAd?'TikTok Reklam Kütüphanesi':isAd&&r.observed?'Meta Reklam Kütüphanesi':''),
@@ -63,6 +67,7 @@ function score(r,key){
   if(key==='engagement'){const ns=[r.likes,r.comments,r.shares].filter(n=>n!=null);return ns.length?ns.reduce((a,b)=>a+b,0):null;}
   if(key==='ctr')return r.ctrPercent;
   if(key==='cvr')return r.cvrPercent;
+  if(key==='review')return (isTracked(r.brand)?100:0)+(r.reach!=null?Math.min(30,Math.log10(r.reach+1)*5):0)+(r.days!=null?Math.min(20,r.days/7):0)+(r.remoteVideo?5:0);
   return key==='date'?(Date.parse(r.date)||0):r[key];
 }
 function fill(id,values){
@@ -133,9 +138,9 @@ function render(){
   fill('brand',new Set(category.map(r=>r.brand)));
   fill('platform',new Set(['TIKTOK','INSTAGRAM','FACEBOOK',...(kind==='Paylaşım'?['X']:[]),...category.flatMap(platforms)]));
   if(requestedPlatform){el('platform').value=requestedPlatform;requestedPlatform='';}
-  const key=el('order').value,brand=el('brand').value,platform=el('platform').value;
-  const filtered=category.filter(r=>(!brand||r.brand===brand)&&(!platform||platforms(r).includes(platform)));
-  const hasMetric = r => key==='date'||score(r,key)!=null;
+  const key=el('order').value,brand=el('brand').value,platform=el('platform').value,scope=el('scope').value;
+  const filtered=category.filter(r=>(!brand||r.brand===brand)&&(!platform||platforms(r).includes(platform))&&(!scope||(scope==='tracked'?isTracked(r.brand):!isTracked(r.brand))));
+  const hasMetric = r => key==='date'||key==='review'||score(r,key)!=null;
   const measured=filtered.filter(hasMetric).length;
   const rows=(el('measuredOnly').checked?filtered.filter(hasMetric):filtered).sort((a,b)=>(score(b,key)??-1)-(score(a,key)??-1));
   el('total').textContent=measured===filtered.length ? rows.length+' içerik' : rows.length+' içerik · '+measured+' ölçümlü';
@@ -145,7 +150,7 @@ function render(){
     if(r.ctrPercent!=null)metrics.push(['CTR',r.ctrPercent]);
     if(r.cvrPercent!=null)metrics.push(['CVR',r.cvrPercent]);
     if(r.conversions!=null)metrics.push(['Dönüşüm',r.conversions]);
-    const grid=metrics.map(([label,n])=>'<div class="'+(n==null?'unknown':'')+'"><dt>'+label+'</dt><dd>'+ (n==null?'Ölçüm yok':((label==='İzlenme'&&r.viewsApproximate)||(label==='Erişim'&&r.reachApproximate)?'≈ ':'')+(['CTR','CVR'].includes(label)?'%':'')+n.toLocaleString('tr-TR'))+'</dd></div>').join('');
+    const grid=metrics.map(([label,n])=>'<div class="'+(n==null?'unknown':'')+'"><dt>'+label+'</dt><dd>'+ (n==null?(label==='Erişim'&&r.reachLabel?esc(r.reachLabel):'Ölçüm yok'):((label==='İzlenme'&&r.viewsApproximate)||(label==='Erişim'&&r.reachApproximate)?'≈ ':'')+(['CTR','CVR'].includes(label)?'%':'')+n.toLocaleString('tr-TR'))+'</dd></div>').join('');
     const source=platforms(r).map(p=>platformNames[p]||p).join(' · ');
     const edit=r.kind==='Paylaşım'?'<button data-edit="'+esc(r.url)+'">Ölçüm gir</button>':'';
     const provenance=r.metricSourceUrl?'<a target="_blank" rel="noopener" href="'+esc(r.metricSourceUrl)+'">'+esc(r.metricSource)+'</a>':esc(r.metricSource);
@@ -153,7 +158,16 @@ function render(){
     const signals=[r.days!=null&&`${r.days} gün görülen tarih aralığı`,r.reuse&&`Aynı medya ${r.reuse} reklamda`].filter(Boolean).join(' · ');
     const adInfo=[r.objective&&'Hedef: '+r.objective,r.callToAction&&'Buton: '+r.callToAction,r.paidBy&&'Ödeyen: '+r.paidBy,r.status&&'Durum: '+r.status].filter(Boolean).join(' · ');
     const landing=r.landingPage?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.landingPage)+'">Reklamın yönlendirdiği sayfa ↗</a>':'';
-    return '<article>'+preview+'<small>'+esc(r.kind)+' · '+esc(source)+'</small><h3>'+esc(r.brand)+'</h3><p>'+esc(r.title)+'</p><dl class="metric-grid">'+grid+'</dl>'+(signals?'<p class="research-signal">'+esc(signals)+'</p>':'')+(adInfo?'<small>'+esc(adInfo)+'</small>':'')+'<small>'+esc([r.market,r.date,r.observed&&"Ölçüm "+r.observed,r.conversionSource].filter(Boolean).join(' · '))+'</small><small>'+provenance+'</small>'+viewsProvenance+'<div class="card-actions"><a target="_blank" rel="noopener" href="'+esc(r.url)+'">İçeriği aç ↗</a>'+landing+edit+'</div></article>';
+    const badge=isTracked(r.brand)?'<strong class="ad-badge">Takip edilen rakip</strong>':r.searchQueries.length?'<strong class="ad-badge secondary">Kategori araması · marka doğrulanmadı</strong>':'';
+    const queryInfo=r.searchQueries.length?'<small>Arama: '+esc(r.searchQueries.join(', '))+'</small>':'';
+    const target=r.targeting||{};const targetCountries=Array.isArray(target.country)?target.country.join(', '):r.market||'';
+    const ages=target.age&&typeof target.age==='object'?Object.entries(target.age).filter(([,yes])=>yes).map(([age])=>age).join(', '):'';
+    const genders=target.gender&&typeof target.gender==='object'?Object.entries(target.gender).filter(([,yes])=>yes).map(([gender])=>gender).join(', '):'';
+    const reachCountries=r.reachByCountry?Object.entries(r.reachByCountry).map(([country,count])=>country+': '+count).join(' · '):'';
+    const detailRows=[['İlk gösterim',r.firstShown||r.date],['Son gösterim',r.lastShown],['Hedef ülkeler',targetCountries],['Hedef kitle büyüklüğü',r.targetedUsers],['Yaş',ages],['Cinsiyet',genders],['İlgi alanı',target.interest],['Erişim / ülke',reachCountries],['Reklamveren ID',r.advertiserBusinessId],['Reklamveren ülkesi',r.advertiserCountry],['Takipçi',r.advertiserFollowers?.toLocaleString('tr-TR')],['Video varyantı',r.videoUrls.length||''],['Görsel varyantı',r.imageUrls.length||'']].filter(([,value])=>value!==''&&value!=null);
+    const detail=detailRows.length?'<details class="ad-details"><summary>Reklam verileri</summary><dl>'+detailRows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></details>':'';
+    const profile=r.advertiserProfile?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.advertiserProfile)+'">Reklamveren profili ↗</a>':'';
+    return '<article>'+preview+'<small>'+esc(r.kind)+' · '+esc(source)+'</small>'+badge+'<h3>'+esc(r.brand)+'</h3><p>'+esc(r.title)+'</p><dl class="metric-grid">'+grid+'</dl>'+(signals?'<p class="research-signal">'+esc(signals)+'</p>':'')+(adInfo?'<small>'+esc(adInfo)+'</small>':'')+queryInfo+'<small>'+esc([r.market,r.date,r.observed&&"Ölçüm "+r.observed,r.conversionSource].filter(Boolean).join(' · '))+'</small><small>'+provenance+'</small>'+viewsProvenance+detail+'<div class="card-actions"><a target="_blank" rel="noopener" href="'+esc(r.url)+'">İçeriği aç ↗</a>'+landing+profile+edit+'</div></article>';
   }).join('')||(filtered.length?'<p>Bu içeriklerde seçilen ölçüm yok.</p>':kind==='Reklam'&&platform==='TIKTOK'?'<p>Bu filtrede TikTok reklam kaydı yok. Reklam API’sini bağlayabilir veya Top Ads verisi aktarabilirsin.</p>':'<p>Bu filtrelerde kayıt yok.</p>');
   observePreviews();
 }
@@ -180,10 +194,10 @@ el('discover').onsubmit=e=>{e.preventDefault();const q=el('query').value.trim(),
   const links={'Meta reklamları':'https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q='+s,'TikTok':'https://www.tiktok.com/search?q='+s,'Instagram':'https://www.instagram.com/explore/search/keyword/?q='+s,'X':'https://x.com/search?q='+s,'Facebook':'https://www.facebook.com/search/posts/?q='+s};
   el('sources').replaceChildren(...Object.entries(links).map(([name,href])=>{const a=document.createElement('a');a.textContent=name+' ↗';a.href=href;a.target='_blank';a.rel='noopener';return a;}));
   const match=[...el('brand').options].find(o=>o.value.toLowerCase()===q.toLowerCase());el('brand').value=match?.value||'';render();};
-for(const id of ['brand','platform','order','measuredOnly'])el(id).onchange=render;
+for(const id of ['brand','platform','scope','order','measuredOnly'])el(id).onchange=render;
 function syncKind(){
   for(const tab of document.querySelectorAll('[data-kind]'))tab.setAttribute('aria-pressed',String(kind===tab.dataset.kind));
-  el('order').value=kind==='Paylaşım'?'views':'reach';
+  el('order').value=kind==='Paylaşım'?'views':'review';
   el('measuredOnly').checked=false;
 }
 syncKind();
