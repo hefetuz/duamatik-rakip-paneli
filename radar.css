@@ -28,3 +28,14 @@
 #feed .ad-preview{position:relative;display:block;aspect-ratio:20/13;border-radius:8px;background:#091513 var(--ad-sheet) var(--ad-col) var(--ad-row)/400% 600% no-repeat}
 #feed .ad-preview span{position:absolute;right:7px;bottom:7px;padding:5px 8px;border-radius:6px;background:#081513ec;color:#fff;font-size:11px;font-weight:700}
 #feed .ad-preview:hover span{background:#caebd3;color:#17382d}
+
+.radar .api-note{font-size:13px;max-width:72ch;margin:12px 0 20px}
+.radar .api-note a{color:#b4e6c6}
+#feed .ad-badge{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:999px;background:#c8ecd5;color:#11392b;font-size:11px;line-height:1.2}
+#feed .ad-badge.secondary{background:#29433d;color:#c2d8cc}
+#feed .ad-details{margin:12px 0;border-top:1px solid #39564e;padding-top:8px;background:transparent;border-radius:0}
+#feed .ad-details summary{font-size:13px;color:#b4e6c6;font-weight:650}
+#feed .ad-details dl{display:grid;gap:6px;margin:10px 0 0}
+#feed .ad-details dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #294039;padding:5px 0}
+#feed .ad-details dt{color:#9fbbac;font-size:12px}
+#feed .ad-details dd{margin:0;text-align:right;color:#eef6f0;font-size:12px;max-width:65%;overflow-wrap:anywhere}
