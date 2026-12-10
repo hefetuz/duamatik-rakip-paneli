@@ -1,6 +1,6 @@
 const el = id => document.getElementById(id);
 const archive = new Map();
-const local = JSON.parse(localStorage.getItem('radar-records') || '[]');
+const local = JSON.parse(localStorage.getItem('radar-records') || '[]').filter(inScope);
 const datasets = new Set(JSON.parse(localStorage.getItem('radar-datasets') || '[]'));
 let kind = new URLSearchParams(location.search).get('tur')==='reklam' ? 'Reklam' : 'Paylaşım';
 let requestedPlatform = new URLSearchParams(location.search).get('platform') || '';
@@ -9,7 +9,14 @@ const placements = {AUDIENCE_NETWORK:'Meta Audience Network (iş ortağı uygula
 const platformNames = {TIKTOK:'TikTok',INSTAGRAM:'Instagram',FACEBOOK:'Facebook',X:'X',...placements};
 const trackedBrands = ['Free Luma','Lumiira','Tap To Pray','Yappy','ZOX'];
 const isTracked = brand => trackedBrands.some(name=>name.toLocaleLowerCase('tr-TR')===String(brand||'').toLocaleLowerCase('tr-TR'));
-const isRelatedProduct = r => /bracelet|wristband|bangle|armband|bileklik|braccialetto|prayer rope|rosary/i.test(String(r.title||'')) || ['武汉江珞贸易有限公司','Monastery Blessing'].includes(r.brand);
+function inScope(r){
+  if(r.scope==='nfc-faith-bracelet')return true;
+  const text=String([r.title,r.caption,r.description,r.adTitle].filter(Boolean).join(' ')).toLocaleLowerCase('tr-TR');
+  return /bracelet|wristband|bileklik|armband|bangle/.test(text)
+    && /prayer|bible|verse|scripture|quran|coran|dua|ayet|namaz/.test(text)
+    && /nfc|tap|scan|phone|telefon|dokundur|interactive|etkileşimli/.test(text);
+}
+const isRelatedProduct = r => r.scope==='nfc-faith-bracelet';
 const readableBrand = r => /^\d{12,22}$/.test(String(r.brand||'')) ? (r.paidBy && !/^\d{12,22}$/.test(String(r.paidBy)) ? r.paidBy : 'Reklamveren '+String(r.brand).slice(-6)) : (r.brand || r.brandName || r.ownerUsername || r.authorMeta?.name || r.author?.userName || r.pageName || 'Hesap belirtilmedi');
 const num = value => value == null || value === '' || !Number.isFinite(Number(value)) || Number(value)<0 ? null : Number(value);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,7 +57,7 @@ function normalize(r){
   }
   return {url:parsed.href,brand:readableBrand(r),
     platform:isTikTokAd?'TikTok':r.platform || ({'x.com':'X','twitter.com':'X','instagram.com':'Instagram','tiktok.com':'TikTok','facebook.com':'Facebook'}[host] || host),
-    title:r.title || r.adTitle || r.caption || r.text || r.description || '', kind:isAd?'Reklam':'Paylaşım',date:String(r.date || r.timestamp || r.createTimeISO || '').slice(0,10),
+    title:r.title || r.adTitle || r.caption || r.text || r.description || '', kind:isAd?'Reklam':'Paylaşım',scope:r.scope||'nfc-faith-bracelet',scopeEvidence:r.scopeEvidence||'',creator:r.creator||'',date:String(r.date || r.timestamp || r.createTimeISO || '').slice(0,10),
     observed:r.observed || '',reach:num(r.reach),reachLabel:String(r.reachLabel || ''),market:r.market,searchQueries:Array.isArray(r.searchQueries)?r.searchQueries.filter(x=>typeof x==='string'):[], views:num(r.views ?? r.playCount ?? r.videoPlayCount ?? r.viewCount ?? r.view_count),
     objective:r.objective || '',callToAction:r.callToAction || '',paidBy:r.paidBy || '',status:r.status || '',statusStatement:r.statusStatement || '',landingPage:url(r.landingPage),
     firstShown:r.firstShown || '',lastShown:r.lastShown || '',advertiserBusinessId:String(r.advertiserBusinessId || ''),advertiserCountry:r.advertiserCountry || '',advertiserProfile:url(r.advertiserProfile),advertiserFollowers:num(r.advertiserFollowers),targeting:r.targeting&&typeof r.targeting==='object'?r.targeting:null,targetedUsers:r.targetedUsers || '',reachByCountry:r.reachByCountry&&typeof r.reachByCountry==='object'?r.reachByCountry:null,videoUrls:Array.isArray(r.videoUrls)?r.videoUrls:[],imageUrls:Array.isArray(r.imageUrls)?r.imageUrls:[],
@@ -140,14 +147,14 @@ function render(){
   const tiktokPosts=posts.filter(r=>platforms(r).includes('TIKTOK')).length;
   el('adCoverage').textContent=`TikTok: ${tiktokAds} reklam · ${tiktokPosts} paylaşım. Kaynaklı reklam dönüşümü: ${ads.filter(r=>r.conversions!=null).length} kayıt.`;
   el('researchGuidance').textContent=kind==='Reklam'
-    ? 'Aynı pazarda erişimi karşılaştır. Ölçüm yoksa görülen tarih aralığına ve aynı medyanın kaç reklamda kullanıldığına bak. Bu sinyaller test adayı seçmeye yarar.'
-    : 'Aynı rakibin aynı platformdaki videolarını izlenme ve kayıtlı etkileşimle karşılaştır. En iyi örneklerden açılış cümlesini ve ürünün ilk gösterildiği anı çıkar.';
+    ? 'Reklamın açılışını ve ürün demosunu incele. Erişim veya dönüşüm ölçümü yoksa satış başarısı varsayma.'
+    : 'Aynı hesabın aynı platformdaki bileklik videolarını izlenme ve etkileşimle karşılaştır. Ölçüm tarihi farklıysa doğrudan başarı sıralaması yapma.';
   const category=kind==='Paylaşım'?posts:ads;
   fill('brand',new Set(category.map(r=>r.brand)));
   fill('platform',new Set(['TIKTOK','INSTAGRAM','FACEBOOK',...(kind==='Paylaşım'?['X']:[]),...category.flatMap(platforms)]));
   if(requestedPlatform){el('platform').value=requestedPlatform;requestedPlatform='';}
-  const key=el('order').value,brand=el('brand').value,platform=el('platform').value,scope=el('scope').value;
-  const filtered=category.filter(r=>(!brand||r.brand===brand)&&(!platform||platforms(r).includes(platform))&&(kind==='Paylaşım'||!scope||scope==='all'||(scope==='tracked'?isTracked(r.brand):scope==='related'?isTracked(r.brand)||isRelatedProduct(r):!isTracked(r.brand)&&isRelatedProduct(r))));
+  const key=el('order').value,brand=el('brand').value,platform=el('platform').value;
+  const filtered=category.filter(r=>(!brand||r.brand===brand)&&(!platform||platforms(r).includes(platform)));
   const hasMetric = r => key==='date'||(key==='review'?(r.reach!=null||!!r.reachLabel||r.views!=null||r.likes!=null):score(r,key)!=null);
   const measured=filtered.filter(hasMetric).length;
   const rows=(el('measuredOnly').checked?filtered.filter(hasMetric):filtered).sort((a,b)=>(score(b,key)??-1)-(score(a,key)??-1));
@@ -166,7 +173,7 @@ function render(){
     const signals=[r.days!=null&&`${r.days} gün görülen tarih aralığı`,r.reuse&&`Aynı medya ${r.reuse} reklamda`].filter(Boolean).join(' · ');
     const adInfo=[r.objective&&'Hedef: '+r.objective,r.callToAction&&'Buton: '+r.callToAction,r.paidBy&&'Ödeyen: '+r.paidBy,r.status&&'Durum: '+r.status].filter(Boolean).join(' · ');
     const landing=r.landingPage?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.landingPage)+'">Reklamın yönlendirdiği sayfa ↗</a>':'';
-    const badge=isTracked(r.brand)?'<strong class="ad-badge">Takip edilen rakip</strong>':isRelatedProduct(r)?'<strong class="ad-badge secondary">Benzer ürün · marka doğrulanmadı</strong>':'<strong class="ad-badge secondary">Arama sonucu · ilgisi doğrulanmadı</strong>';
+    const badge='<strong class="ad-badge">NFC ayet/dua bilekliği</strong>';
     const queryInfo=r.searchQueries.length?'<small>Arama: '+esc(r.searchQueries.join(', '))+'</small>':'';
     const target=r.targeting||{};const targetCountries=Array.isArray(target.country)?target.country.join(', '):r.market||'';
     const ages=target.age&&typeof target.age==='object'?Object.entries(target.age).filter(([,yes])=>yes).map(([age])=>age).join(', '):'';
@@ -176,14 +183,14 @@ function render(){
     const detail=detailRows.length?'<details class="ad-details"><summary>Reklam verileri</summary><dl>'+detailRows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></details>':'';
     const profile=r.advertiserProfile?'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.advertiserProfile)+'">Reklamveren profili ↗</a>':'';
     return '<article>'+preview+'<small>'+esc(r.kind)+' · '+esc(source)+'</small>'+badge+'<h3>'+esc(r.brand)+'</h3><p>'+esc(r.title)+'</p><dl class="metric-grid">'+grid+'</dl>'+(signals?'<p class="research-signal">'+esc(signals)+'</p>':'')+(adInfo?'<small>'+esc(adInfo)+'</small>':'')+queryInfo+'<small>'+esc([r.market,r.date,r.observed&&"Ölçüm "+r.observed,r.conversionSource].filter(Boolean).join(' · '))+'</small><small>'+provenance+'</small>'+viewsProvenance+detail+'<div class="card-actions"><a target="_blank" rel="noopener" href="'+esc(r.url)+'">İçeriği aç ↗</a>'+landing+profile+edit+'</div></article>';
-  }).join('')||(filtered.length?'<p>Bu içeriklerde seçilen ölçüm yok.</p>':kind==='Reklam'&&platform==='TIKTOK'?'<p>Bu filtrede TikTok reklam kaydı yok. Reklam API’sini bağlayabilir veya Top Ads verisi aktarabilirsin.</p>':'<p>Bu filtrelerde kayıt yok.</p>');
+  }).join('')||(filtered.length?'<p>Bu içeriklerde seçilen ölçüm yok.</p>':kind==='Reklam'&&platform==='TIKTOK'?'<p>Bu filtrede doğrulanmış NFC ayet/dua bilekliği reklamı yok. Geniş TikTok aramaları bu listeye alınmıyor.</p>':'<p>Bu filtrelerde kayıt yok.</p>');
   observePreviews();
 }
 function merge(input){
   if(!Array.isArray(input))throw Error('Bir JSON kayıt listesi gerekli.');
   const saved=new Map(local.map(r=>[r.url,r]));
   let count=0;
-  for(const raw of input){const r=normalize(raw);if(!r)continue;saved.set(r.url,r);count++;}
+  for(const raw of input){if(!inScope(raw))continue;const r=normalize(raw);if(!r)continue;saved.set(r.url,r);count++;}
   const next=[...saved.values()];localStorage.setItem('radar-records',JSON.stringify(next));local.splice(0,local.length,...next);
   for(const r of next)archive.set(r.url,r);render();return count;
 }
@@ -202,7 +209,7 @@ el('discover').onsubmit=e=>{e.preventDefault();const q=el('query').value.trim(),
   const links={'Meta reklamları':'https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q='+s,'TikTok':'https://www.tiktok.com/search?q='+s,'Instagram':'https://www.instagram.com/explore/search/keyword/?q='+s,'X':'https://x.com/search?q='+s,'Facebook':'https://www.facebook.com/search/posts/?q='+s};
   el('sources').replaceChildren(...Object.entries(links).map(([name,href])=>{const a=document.createElement('a');a.textContent=name+' ↗';a.href=href;a.target='_blank';a.rel='noopener';return a;}));
   const match=[...el('brand').options].find(o=>o.value.toLowerCase()===q.toLowerCase());el('brand').value=match?.value||'';render();};
-for(const id of ['brand','platform','scope','order','measuredOnly'])el(id).onchange=render;
+for(const id of ['brand','platform','order','measuredOnly'])el(id).onchange=render;
 function syncKind(){
   for(const tab of document.querySelectorAll('[data-kind]'))tab.setAttribute('aria-pressed',String(kind===tab.dataset.kind));
   el('order').value=kind==='Paylaşım'?'views':'review';
@@ -236,37 +243,33 @@ el('postForm').onsubmit=event=>{
     const data=Object.fromEntries(new FormData(event.target));
     const sample=normalize(data);
     if(!sample || !['TikTok','Instagram','Facebook','X'].includes(sample.platform))throw Error('Bir TikTok, Instagram, Facebook veya X paylaşım bağlantısı gir.');
+    if(!inScope(data) && archive.get(sample.url)?.scope!=='nfc-faith-bracelet')throw Error('Yalnızca NFC ile ayet veya dua açılan bileklik paylaşımı eklenebilir. Başlıkta bilekliği ve telefonla okutmayı belirt.');
     const prior=archive.get(sample.url);
     if(prior?.kind==='Reklam')throw Error('Bu bağlantı arşivde reklam olarak kayıtlı.');
     const measured=['views','reach','likes','comments','shares'].some(key=>data[key]!=='');
     if(measured&&!data.observed)data.observed=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
-    merge([{...prior,...data,kind:'Paylaşım',metricSource:measured?'Elle girilen ölçüm':'',metricSourceUrl:null,viewsApproximate:false}]);
+    merge([{...prior,...data,scope:'nfc-faith-bracelet',scopeEvidence:'Kullanıcı tarafından ilgili ürün olarak eklendi.',kind:'Paylaşım',metricSource:measured?'Elle girilen ölçüm':'',metricSourceUrl:null,viewsApproximate:false}]);
     el('postDialog').close();
     el('notice').textContent='Paylaşım kaydedildi.';
   }catch(error){el('postError').textContent=error.message;}
 };
-(async()=>{try{const res=await fetch('archive.json');if(!res.ok)throw Error();const rows=await res.json();
-  const bookmarks=JSON.parse(localStorage.getItem('duamatik-creative-vault-v1')||'null') ?? await (await fetch('reels.json')).json();
-  const [snapshot, live, instagramViews, tiktokAds]=await Promise.all(['social-snapshot.json','social-live.json','instagram-reel-views.json','ads-tiktok-api.json'].map(path=>
-    fetch(path).then(response=>response.ok?response.json():[]).catch(()=>[])
-  ));
-  for(const input of [rows,bookmarks,snapshot,live,tiktokAds,local])for(const raw of input){
-    const r=normalize(raw);
-    if(!r)continue;
-    const prior=archive.get(r.url);
-    if(input===live && prior?.views!=null && (r.views==null || (prior.observed && r.observed<prior.observed)))continue;
-    archive.set(r.url,prior?.media.length&&!r.media.length&&r.kind==='Reklam'?{...r,media:prior.media}:r);
+(async()=>{try{
+  const response=await fetch('curated-records.json');
+  if(!response.ok)throw Error('Seçilmiş kayıtlar yüklenemedi.');
+  const rows=await response.json();
+  const tiktokResponse=await fetch('ads-tiktok-api.json');
+  const tiktokRows=tiktokResponse.ok ? await tiktokResponse.json() : [];
+  for(const raw of [...rows,...tiktokRows.filter(row=>row.scope==='nfc-faith-bracelet'),...local]){
+    if(!inScope(raw))continue;
+    const record=normalize(raw);
+    if(!record)continue;
+    const prior=archive.get(record.url);
+    if(prior?.views!=null && record.views==null)record.views=prior.views;
+    archive.set(record.url,record);
   }
-  for(const raw of instagramViews){
-    const r=normalize(raw);
-    if(!r)continue;
-    const prior=archive.get(r.url);
-    if(prior?.views!=null && (prior.viewsObserved||prior.observed)>=r.viewsObserved)continue;
-    archive.set(r.url,{...(prior||r),brand:r.brand,title:prior?.title||r.title,views:r.views,viewsApproximate:r.viewsApproximate,
-      viewsObserved:r.viewsObserved,viewsSource:r.viewsSource,viewsSourceUrl:r.viewsSourceUrl});
-  }
+  localStorage.setItem('radar-records',JSON.stringify(local));
   render();drawSources();
-}catch{el('notice').textContent='Arşiv yüklenemedi. Sayfayı yerel sunucudan aç.';}})();
+}catch(error){el('notice').textContent=error.message;}})();
 async function showCollectors(){
   const area=el('connected');
   try{
