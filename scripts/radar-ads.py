@@ -119,6 +119,9 @@ def tiktok_pages(args, token):
             if not ident.isdigit():
                 continue
             reach = ad.get("reach") or {}
+            if _ == 0 and not getattr(args, "_reach_sample_logged", False):
+                print(f"TikTok erişim alanı örneği: {str(reach)[:240]}")
+                args._reach_sample_logged = True
             label = str(reach.get("unique_users_seen") or reach.get("unique_user_seen") or "")
             match = re.fullmatch(r"(\d+(?:\.\d+)?)([KMB]?)", label.upper().strip())
             number = round(float(match[1]) * {"": 1, "K": 1000, "M": 1000000, "B": 1000000000}[match[2]]) if match else None
