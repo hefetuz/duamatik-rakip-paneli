@@ -59,7 +59,13 @@ def request(url, token, params, body=None):
         with urlopen(req, timeout=25) as response:
             payload = json.load(response)
     except HTTPError as error:
-        raise RuntimeError(f"Platform HTTP {error.code} döndürdü.") from None
+        try:
+            detail = (json.load(error).get("error") or {})
+        except (ValueError, OSError):
+            detail = {}
+        code = str(detail.get("code") or "")[:80]
+        message = str(detail.get("message") or "")[:240]
+        raise RuntimeError(f"Platform HTTP {error.code}: {code} {message}".strip()) from None
     except (URLError, TimeoutError):
         raise RuntimeError("Platforma bağlantı kurulamadı.") from None
     error = payload.get("error", {})
