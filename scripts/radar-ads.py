@@ -104,8 +104,8 @@ def meta_pages(args, token):
 
 
 def tiktok_pages(args, token):
-    last = date.today()
-    period = {"min": (last - timedelta(days=180)).strftime("%Y%m%d"), "max": last.strftime("%Y%m%d")}
+    last = date.today() - timedelta(days=1)
+    period = {"min": (last - timedelta(days=179)).strftime("%Y%m%d"), "max": last.strftime("%Y%m%d")}
     query = {"search_term": args.query, "search_type": "fuzzy_phrase", "max_count": 10,
              "filters": {"ad_published_date_range": period, "country_code_list": args.countries}}
     for _ in range(args.pages):
